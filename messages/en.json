@@ -33,7 +33,9 @@
   },
   "hero": {
     "eyebrow": "Portfolio",
-    "cta": "Explore my work"
+    "cta": "Explore my work",
+    "announcement": "Eternal Cry is back — Alpha TBA · Windows / Steam",
+    "announcementLink": "Learn more"
   },
   "impactMetrics": {
     "ariaLabel": "Impact metrics",
@@ -313,19 +315,19 @@
       },
       "eternal-cry": {
         "title": "Eternal-Cry",
-        "subtitle": "Video game",
+        "subtitle": "Action platformer — early development",
         "descriptionTitle": "Eternal-Cry — overview",
-        "description": "An action platformer with a rich story, action, secrets, and enemies. Built with GameMaker Studio. I also started a website for the project. Currently on hold.",
+        "description": "An action platformer with a rich story, combat, secrets, and enemies — built in GameMaker under TJAProjects. The project is back after a hiatus: partially restored and in early development again. I spend most of my available time on it. A dedicated website and alpha release are TBA; the game is planned for Windows and Steam. Source stays private — no public GitHub.",
         "caseStudy": {
           "title": "Case study — Eternal-Cry",
-          "role": "Solo developer — worldbuilding, level design, GameMaker Studio implementation, promotional site draft",
-          "problem": "I wanted to build a narrative action platformer with exploration and secrets, but scope quickly outpaced solo capacity. Without a clear vertical slice, the project risked becoming an endless design document.",
-          "approach": "I prototyped combat, platforming, and enemy encounters in GameMaker Studio while drafting a companion site for lore and updates. Progress was measured in playable rooms rather than feature lists, and the project was paused when other commitments required focus.",
-          "outcome": "Eternal-Cry produced a tangible vertical slice and art direction, but remains on hold. It still informs how I scope game projects today: story beats follow playable proof, not the other way around.",
+          "role": "Solo developer at TJAProjects — design, worldbuilding, level design, and GameMaker implementation",
+          "problem": "Eternal Cry went on hold when scope outpaced solo capacity. Returning meant rebuilding momentum without repeating the same trap: endless design work without a playable, restorable core.",
+          "approach": "I brought the project back by restoring what still worked, stabilizing a vertical slice in GameMaker, and scoping the next milestone around an early alpha rather than a full release. Progress is measured in playable rooms and systems, not feature lists. The repo stays private while the game moves forward.",
+          "outcome": "Eternal Cry is active again in early development — partially restored, with renewed art direction and a clearer path toward a Windows / Steam alpha. It remains my main side-project focus when time allows.",
           "learnings": [
-            "Ambitious narrative games need a ruthless vertical slice before world scale expands.",
-            "Tooling familiarity (GameMaker) accelerated iteration more than engine novelty.",
-            "Pausing a project with documented progress is better than shipping an incoherent half-game."
+            "Restoring a paused game beats restarting from zero if the vertical slice still proves the fantasy.",
+            "GameMaker keeps iteration fast for a solo narrative platformer — familiarity matters more than engine novelty.",
+            "Private development can stay sustainable when milestones are small, visible, and tied to playable proof."
           ]
         },
         "meta": [
@@ -334,8 +336,28 @@
             "value": "Game development"
           },
           {
-            "label": "Languages",
-            "value": "C++ / Java / Script"
+            "label": "Engine",
+            "value": "GameMaker"
+          },
+          {
+            "label": "Studio",
+            "value": "TJAProjects"
+          },
+          {
+            "label": "Platform",
+            "value": "Windows · Steam"
+          },
+          {
+            "label": "Alpha",
+            "value": "TBA"
+          },
+          {
+            "label": "Website",
+            "value": "TBA"
+          },
+          {
+            "label": "Status",
+            "value": "Early development"
           }
         ]
       },

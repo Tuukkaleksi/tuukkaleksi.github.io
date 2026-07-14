@@ -9,6 +9,7 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { useMousePosition } from "@/hooks/useMousePosition";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { Link } from "@/i18n/navigation";
 import { heroParallaxSpring } from "@/lib/motion";
 import { socialLinks } from "@/content/social-links";
 
@@ -83,6 +84,18 @@ export function Hero() {
             {roles[roleIndex]}
           </span>
         </p>
+        <Link
+          href="/portfolio/eternal-cry"
+          className="group/announce mt-5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-medium uppercase tracking-[0.15em] text-white/60 transition-colors hover:text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/50"
+        >
+          <span>
+            <span className="text-sky-300/90">Eternal Cry</span>
+            {t("announcement").replace(/^Eternal Cry/i, "")}
+          </span>
+          <span className="normal-case tracking-normal text-white/45 transition-colors group-hover/announce:text-sky-300/80">
+            {t("announcementLink")} →
+          </span>
+        </Link>
         <SocialLinks
           links={socialLinks}
           className="mt-8 justify-center"

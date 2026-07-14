@@ -33,7 +33,9 @@
   },
   "hero": {
     "eyebrow": "Portfolio",
-    "cta": "Tutustu työhöni"
+    "cta": "Tutustu työhöni",
+    "announcement": "Eternal Cry on palannut — Alpha TBA · Windows / Steam",
+    "announcementLink": "Lue lisää"
   },
   "impactMetrics": {
     "ariaLabel": "Vaikutusluvut",
@@ -313,19 +315,19 @@
       },
       "eternal-cry": {
         "title": "Eternal-Cry",
-        "subtitle": "Videopeli",
+        "subtitle": "Toimintatasohyppely — varhainen kehitys",
         "descriptionTitle": "Eternal-Cry — selostus",
-        "description": "Toimintatasohyppelypeli, jossa on laaja tarina, toimintaa, salaisuuksia ja vihollisia. Pelin toteutukseen on käytetty GameMaker Studioa. Olen aloittanut myös projektin nettisivuston. Projekti on tällä hetkellä tauolla.",
+        "description": "Toimintatasohyppelypeli, jossa on laaja tarina, taistelua, salaisuuksia ja vihollisia — tehty GameMakerilla TJAProjectsin alla. Projekti on palannut tauon jälkeen: osittain entisöity ja jälleen varhaisessa kehitysvaiheessa. Käytän siihen suurimman osan vapaa-ajastani. Oma nettisivu ja alpha-julkaisu ovat TBA; peli on suunniteltu Windowsille ja Steamiin. Lähdekoodi pysyy yksityisenä — ei julkista GitHubia.",
         "caseStudy": {
           "title": "Case study — Eternal-Cry",
-          "role": "Solo-kehittäjä — maailmanrakennus, tasonsuunnittelu, GameMaker Studio -toteutus, promosivuluonnos",
-          "problem": "Halusin narratiivisen toimintatasohyppelypelin tutkimuksella ja salaisuuksilla, mutta laajuus kasvoi nopeammin kuin solo-kapasiteetti. Ilman selkeää vertical slicea projekti olisi jäänyt loputtomaan suunnitteluasiakirjaksi.",
-          "approach": "Prototypoin taistelua, platformausta ja viholliskohtaamisia GameMaker Studiossa ja loin luonnoksen kumppanisivustosta loreen ja päivityksiin. Edistyminen mitattiin pelattavissa huoneissa ominaisuuslistojen sijaan, ja projekti pysäytettiin kun muut sitoumukset vaativat fokuksen.",
-          "outcome": "Eternal-Cry tuotti konkreettisen vertical slicen ja visuaalisen suunnan, mutta on edelleen tauolla. Se ohjaa edelleen sitä, miten rajaamme peliprojekteja: tarinan pitää seurata pelattavaa todistetta.",
+          "role": "Solo-kehittäjä TJAProjectsilla — suunnittelu, maailmanrakennus, tasonsuunnittelu ja GameMaker-toteutus",
+          "problem": "Eternal Cry jäi tauolle, kun laajuus kasvoi nopeammin kuin solo-kapasiteetti. Paluu vaati vauhdin uudelleenrakentamista ilman samaa ansa: loputonta suunnittelua ilman pelattavaa, palautettavaa ydintä.",
+          "approach": "Toin projektin takaisin palauttamalla toimivan osan, vakiinnuttamalla vertical slicen GameMakerissa ja rajaamalla seuraavan virstanpylvään varhaiseen alphaan eikä täyteen julkaisuun. Edistyminen mitataan pelattavissa huoneissa ja systeemeissä, ei ominaisuuslistoissa. Repo pysyy yksityisenä pelin edetessä.",
+          "outcome": "Eternal Cry on jälleen aktiivinen varhaisessa kehityksessä — osittain entisöity, uudistetulla visuaalisella suunnalla ja selkeämmällä polulla kohti Windows / Steam -alphaa. Se on edelleen pääasiallinen sivuprojektini, kun aikaa riittää.",
           "learnings": [
-            "Kunnitious narratiivipelit tarvitsevat armottoman vertical slicen ennen maailman laajentamista.",
-            "Työkalun hallinta (GameMaker) nopeutti iterointia enemmän kuin moottorin uutuusarvo.",
-            "Projektin tauottaminen dokumentoidulla edistymisellä on parempi kuin epäyhtenäisen puolipelin julkaisu."
+            "Tauolla olleen pelin palauttaminen voittaa aloittamisen alusta, jos vertical slice edelleen todistaa fantasian.",
+            "GameMaker pitää iteroinnin nopeana solo-narratiivitasohyppelyssä — työkalun hallinta on tärkeämpää kuin moottorin uutuusarvo.",
+            "Yksityinen kehitys voi pysyä kestävänä, kun virstanpylväät ovat pieniä, näkyviä ja sidottu pelattavaan todisteeseen."
           ]
         },
         "meta": [
@@ -334,8 +336,28 @@
             "value": "Peliohjelmointi"
           },
           {
-            "label": "Koodikielet",
-            "value": "C++ / Java / Script"
+            "label": "Moottori",
+            "value": "GameMaker"
+          },
+          {
+            "label": "Studio",
+            "value": "TJAProjects"
+          },
+          {
+            "label": "Alusta",
+            "value": "Windows · Steam"
+          },
+          {
+            "label": "Alpha",
+            "value": "TBA"
+          },
+          {
+            "label": "Nettisivu",
+            "value": "TBA"
+          },
+          {
+            "label": "Tila",
+            "value": "Varhainen kehitys"
           }
         ]
       },

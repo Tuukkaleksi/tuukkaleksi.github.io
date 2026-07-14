@@ -17,11 +17,14 @@ export const projectBases: ProjectBase[] = [
   {
     slug: "eternal-cry",
     category: "projects",
-    coverImage: "/images/portfolio/Eternal-Cry.webp",
+    coverImage: "/images/portfolio/eternal-cry/eternalcry0.png",
     images: [
-      "/images/portfolio/Eternal-Cry.webp",
-      "/images/portfolio/eternalcry2.png",
-      "/images/portfolio/eternalcry3.png",
+      "/images/portfolio/eternal-cry/eternalcry0.png",
+      "/images/portfolio/eternal-cry/eternalcry1.png",
+      "/images/portfolio/eternal-cry/eternalcry2.png",
+      "/images/portfolio/eternal-cry/eternalcry3.png",
+      "/images/portfolio/eternal-cry/eternalcry4.png",
+      "/images/portfolio/eternal-cry/eternalcry5.png",
     ],
   },
   {
