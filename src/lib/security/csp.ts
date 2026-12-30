@@ -24,7 +24,7 @@ const sharedHeaders = [
   {
     key: "Permissions-Policy",
     value:
-      'camera=(), microphone=(), geolocation=(), interest-cohort=(), encrypted-media=(self "https://w.soundcloud.com")',
+      'camera=(), microphone=(), geolocation=(), encrypted-media=(self "https://w.soundcloud.com")',
   },
 ] as const;
 

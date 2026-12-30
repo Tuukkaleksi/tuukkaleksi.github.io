@@ -7,8 +7,8 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getMessagesForLocale } from "@/i18n/messages";
 import type { Locale } from "@/i18n/routing";
-import { getAllNoteSlugs, getNotesFromMessages } from "@/lib/notes";
-import { buildSocialMetadata } from "@/lib/seo/metadata";
+import { formatNoteDate, getAllNoteSlugs, getNotesFromMessages } from "@/lib/notes";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildArticleJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -31,19 +31,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!note) return { title: t("notFound") };
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: `/notes/${slug}`,
     title: note.title,
     description: note.excerpt,
-    ...buildSocialMetadata({ title: note.title, description: note.excerpt }),
-  };
-}
-
-function formatDate(iso: string, locale: string) {
-  return new Intl.DateTimeFormat(locale === "fi" ? "fi-FI" : "en-GB", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(new Date(iso));
+  });
 }
 
 export default async function NotePage({ params }: PageProps) {
@@ -71,7 +64,7 @@ export default async function NotePage({ params }: PageProps) {
         <article>
           <div className="flex flex-wrap items-center gap-2 text-sm text-secondary">
             <Calendar className="h-4 w-4" aria-hidden />
-            <time dateTime={note.publishedAt}>{formatDate(note.publishedAt, locale)}</time>
+            <time dateTime={note.publishedAt}>{formatNoteDate(note.publishedAt, locale)}</time>
           </div>
 
           <h1 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">

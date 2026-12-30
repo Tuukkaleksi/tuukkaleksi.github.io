@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { sendContactEmail } from "@/lib/contact/email";
 import { checkContactRateLimit, getClientIp } from "@/lib/contact/rate-limit";
 import { contactBodySchema, looksLikeSpam } from "@/lib/contact/schema";
-import { verifyContactFormToken, verifySubmitTiming } from "@/lib/contact/token";
+import { createContactFormToken, verifyContactFormToken } from "@/lib/contact/token";
 import { isTurnstileEnabled, verifyTurnstileToken } from "@/lib/contact/turnstile";
 
 export const runtime = "nodejs";
@@ -11,7 +11,6 @@ const ERROR_STATUS: Record<string, number> = {
   RATE_LIMIT: 429,
   BOT_DETECTED: 400,
   TOKEN_INVALID: 403,
-  TIMING_INVALID: 403,
   SPAM_DETECTED: 400,
   TURNSTILE_FAILED: 403,
   EMAIL_NOT_CONFIGURED: 503,
@@ -23,6 +22,18 @@ function jsonError(code: string, status?: number) {
   return NextResponse.json(
     { ok: false as const, error: code },
     { status: status ?? ERROR_STATUS[code] ?? 400 },
+  );
+}
+
+// The homepage is prerendered. Mint a fresh token for each form visit at runtime.
+export function GET() {
+  const formToken = createContactFormToken();
+  return NextResponse.json(
+    {
+      formToken,
+      turnstileSiteKey: isTurnstileEnabled() ? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY : undefined,
+    },
+    { headers: { "Cache-Control": "private, no-store" } },
   );
 }
 
@@ -62,10 +73,6 @@ export async function POST(request: Request) {
 
   if (!verifyContactFormToken(data.formToken)) {
     return jsonError("TOKEN_INVALID");
-  }
-
-  if (!verifySubmitTiming(data.startedAt)) {
-    return jsonError("TIMING_INVALID");
   }
 
   if (looksLikeSpam(`${data.subject} ${data.message}`)) {

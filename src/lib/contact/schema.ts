@@ -1,13 +1,7 @@
 import { z } from "zod";
+import { containsScriptPattern } from "./shared";
 
 const MAX_URLS = 3;
-
-export const SCRIPT_PATTERN =
-  /<script|<\/script>|javascript:|onerror\s*=|onload\s*=|<iframe|data:text\/html/i;
-
-export function containsScriptPattern(value: string) {
-  return SCRIPT_PATTERN.test(value);
-}
 
 function noScriptContent(value: string) {
   return !containsScriptPattern(value);
@@ -31,13 +25,12 @@ export const contactBodySchema = z.object({
     .max(254, "EMAIL_TOO_LONG"),
   subject: scriptSafeString(2, 120, "SUBJECT_TOO_SHORT", "SUBJECT_TOO_LONG"),
   message: scriptSafeString(20, 2000, "MESSAGE_TOO_SHORT", "MESSAGE_TOO_LONG"),
-  formToken: z.string().min(10, "TOKEN_INVALID"),
-  startedAt: z.number().int().positive("TIMING_INVALID"),
+  formToken: z.string().min(10, "TOKEN_INVALID").max(128, "TOKEN_INVALID"),
   locale: z.enum(["en", "fi"]).optional(),
   /** Honeypot — must stay empty (bots often fill this) */
   company: z.string().optional(),
   /** Cloudflare Turnstile (optional when keys configured) */
-  turnstileToken: z.string().optional(),
+  turnstileToken: z.string().max(2048, "TURNSTILE_FAILED").optional(),
 });
 
 export type ContactBody = z.infer<typeof contactBodySchema>;

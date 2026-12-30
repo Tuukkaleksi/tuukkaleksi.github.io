@@ -1,28 +1,17 @@
-"use client";
-
 import { ArrowRight, Calendar } from "lucide-react";
-import { useLocale, useMessages, useTranslations } from "next-intl";
-import { useMemo } from "react";
+import { getTranslations } from "next-intl/server";
 import { GsapReveal } from "@/components/ui/GsapReveal";
 import { GsapSectionHeading } from "@/components/ui/GsapSectionHeading";
 import { Link } from "@/i18n/navigation";
-import { getNotesFromMessages } from "@/lib/notes";
+import { formatNoteDate, getNotesFromMessages } from "@/lib/notes";
+import { getMessagesForLocale } from "@/i18n/messages";
+import type { Locale } from "@/i18n/routing";
 
 const HOME_PREVIEW_COUNT = 3;
 
-function formatDate(iso: string, locale: string) {
-  return new Intl.DateTimeFormat(locale === "fi" ? "fi-FI" : "en-GB", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(new Date(iso));
-}
-
-export function Notes() {
-  const t = useTranslations("notes");
-  const locale = useLocale();
-  const messages = useMessages() as Parameters<typeof getNotesFromMessages>[0];
-  const notes = useMemo(() => getNotesFromMessages(messages), [messages]);
+export async function Notes({ locale }: { locale: Locale }) {
+  const t = await getTranslations("notes");
+  const notes = getNotesFromMessages(getMessagesForLocale(locale));
   const preview = notes.slice(0, HOME_PREVIEW_COUNT);
 
   return (
@@ -37,7 +26,7 @@ export function Notes() {
                 <article className="section-card flex h-full flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-md">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-secondary">
                     <Calendar className="h-3.5 w-3.5" aria-hidden />
-                    <time dateTime={note.publishedAt}>{formatDate(note.publishedAt, locale)}</time>
+                    <time dateTime={note.publishedAt}>{formatNoteDate(note.publishedAt, locale)}</time>
                   </div>
                   <h3 className="mt-3 font-display text-lg font-semibold text-foreground">
                     {note.title}

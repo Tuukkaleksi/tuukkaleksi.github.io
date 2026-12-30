@@ -1,65 +1,40 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
+import { useMotionValue, type MotionValue } from "motion/react";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
-export type MousePosition = {
-  x: number;
-  y: number;
-  px: number;
-  py: number;
+type MousePosition = {
+  x: MotionValue<number>;
+  y: MotionValue<number>;
 };
 
-const DEFAULT: MousePosition = { x: 0.5, y: 0.5, px: 0, py: 0 };
+const MouseContext = createContext<MousePosition | null>(null);
 
-const MouseContext = createContext<MousePosition>(DEFAULT);
-
-export function useMousePosition(): MousePosition {
-  return useContext(MouseContext);
+export function useMousePosition() {
+  const pointer = useContext(MouseContext);
+  if (!pointer) throw new Error("MouseProvider is missing");
+  return pointer;
 }
 
 export function MouseProvider({ children }: { children: ReactNode }) {
-  const reducedMotion = useReducedMotion();
-  const [position, setPosition] = useState<MousePosition>(DEFAULT);
-  const [hoverCapable, setHoverCapable] = useState(false);
-
-  useEffect(() => {
-    setHoverCapable(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
-  }, []);
-
-  const enabled = !reducedMotion && hoverCapable;
+  const enabled = useMediaQuery(
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  );
+  const x = useMotionValue(0.5);
+  const y = useMotionValue(0.5);
+  // Consumers subscribe to changes directly, without rendering React on mousemove.
+  const position = useMemo(() => ({ x, y }), [x, y]);
 
   useEffect(() => {
     if (!enabled) return;
-
-    let frame = 0;
-    let latest = DEFAULT;
-
-    const flush = () => {
-      frame = 0;
-      setPosition(latest);
-      document.documentElement.style.setProperty("--mouse-x", String(latest.x));
-      document.documentElement.style.setProperty("--mouse-y", String(latest.y));
-      document.documentElement.style.setProperty("--mouse-px", `${latest.px}px`);
-      document.documentElement.style.setProperty("--mouse-py", `${latest.py}px`);
-    };
-
     const onMove = (event: MouseEvent) => {
-      latest = {
-        x: event.clientX / window.innerWidth,
-        y: event.clientY / window.innerHeight,
-        px: event.clientX,
-        py: event.clientY,
-      };
-      if (!frame) frame = window.requestAnimationFrame(flush);
+      x.set(event.clientX / window.innerWidth);
+      y.set(event.clientY / window.innerHeight);
     };
-
     window.addEventListener("mousemove", onMove, { passive: true });
-    return () => {
-      window.removeEventListener("mousemove", onMove);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [enabled]);
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [enabled, x, y]);
 
   return <MouseContext.Provider value={position}>{children}</MouseContext.Provider>;
 }

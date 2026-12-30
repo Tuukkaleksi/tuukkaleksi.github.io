@@ -5,13 +5,10 @@ import { GsapReveal } from "@/components/ui/GsapReveal";
 import { GsapSectionHeading } from "@/components/ui/GsapSectionHeading";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { socialLinks } from "@/content/social-links";
-import { createContactFormToken } from "@/lib/contact/token";
 
 export async function Contact() {
   const t = await getTranslations("contact");
   const tSite = await getTranslations("site");
-  const formToken = createContactFormToken();
-  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
   return (
     <section id="contact" className="section-padding scroll-mt-20">
@@ -46,7 +43,7 @@ export async function Contact() {
               <h3 className="relative font-display text-lg font-semibold">{t("formTitle")}</h3>
             </GsapReveal>
             <div className="relative mt-6">
-              <ContactForm formToken={formToken} turnstileSiteKey={turnstileSiteKey} />
+              <ContactForm />
             </div>
           </div>
         </div>

@@ -3,16 +3,11 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
   const t = useTranslations("preferences");
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
-  if (!mounted) {
+  if (!resolvedTheme) {
     return (
       <div
         className="h-9 w-9 rounded-lg border border-border bg-surface-muted"

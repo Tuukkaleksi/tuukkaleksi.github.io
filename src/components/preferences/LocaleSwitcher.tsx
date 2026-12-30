@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { getPathname, usePathname, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
 
@@ -29,7 +29,15 @@ export function LocaleSwitcher({ compact = false }: { compact?: boolean }) {
             key={loc}
             type="button"
             onClick={() => {
-              if (!isActive) router.replace(pathname, { locale: loc });
+              if (isActive) return;
+              const { search, hash } = window.location;
+              if (hash) {
+                // Native navigation preserves fragments through the /fi → / redirect.
+                const path = getPathname({ href: pathname, locale: loc, forcePrefix: true });
+                window.location.replace(path + search + hash);
+              } else {
+                router.replace(pathname + search, { locale: loc });
+              }
             }}
             className={
               compact

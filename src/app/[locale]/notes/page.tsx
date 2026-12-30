@@ -6,8 +6,8 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getMessagesForLocale } from "@/i18n/messages";
 import type { Locale } from "@/i18n/routing";
-import { getNotesFromMessages } from "@/lib/notes";
-import { buildSocialMetadata } from "@/lib/seo/metadata";
+import { formatNoteDate, getNotesFromMessages } from "@/lib/notes";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -23,19 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = t("title");
   const description = t("description");
 
-  return {
-    title,
-    description,
-    ...buildSocialMetadata({ title, description }),
-  };
-}
-
-function formatDate(iso: string, locale: string) {
-  return new Intl.DateTimeFormat(locale === "fi" ? "fi-FI" : "en-GB", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(new Date(iso));
+  return buildPageMetadata({ locale, path: "/notes", title, description });
 }
 
 export default async function NotesIndexPage({ params }: PageProps) {
@@ -68,7 +56,7 @@ export default async function NotesIndexPage({ params }: PageProps) {
               <article className="section-card p-6 transition hover:shadow-md">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-secondary">
                   <Calendar className="h-3.5 w-3.5" aria-hidden />
-                  <time dateTime={note.publishedAt}>{formatDate(note.publishedAt, locale)}</time>
+                  <time dateTime={note.publishedAt}>{formatNoteDate(note.publishedAt, locale)}</time>
                 </div>
                 <h2 className="mt-3 font-display text-xl font-semibold">
                   <Link

@@ -1,23 +1,18 @@
 "use client";
 
 import { useGSAP } from "@gsap/react";
-import dynamic from "next/dynamic";
-import { type RefObject, type ReactNode } from "react";
+import type { RefObject } from "react";
+import { HeroParticles } from "./HeroParticles";
 import { ensureGsapRegistered, gsap } from "@/lib/gsap/register";
 import { heroScrollProgress } from "@/lib/hero/scrollProgress";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-const HeroParticles = dynamic(
-  () => import("@/components/hero/HeroParticles").then((m) => m.HeroParticles),
-  { ssr: false },
-);
-
 type HeroScrollSceneProps = {
   triggerRef: RefObject<HTMLElement | null>;
-  children?: ReactNode;
+  active: boolean;
 };
 
-export function HeroScrollScene({ triggerRef, children }: HeroScrollSceneProps) {
+export function HeroScrollScene({ triggerRef, active }: HeroScrollSceneProps) {
   const reducedMotion = useReducedMotion();
 
   useGSAP(
@@ -50,18 +45,12 @@ export function HeroScrollScene({ triggerRef, children }: HeroScrollSceneProps) 
         },
       );
     },
-    { dependencies: [reducedMotion, triggerRef] },
+    { dependencies: [reducedMotion, triggerRef], revertOnUpdate: true },
   );
 
   return (
-    <>
-      <div
-        data-hero-scene
-        className="pointer-events-none absolute inset-[-15%] z-[1] scale-125 opacity-45 backdrop-blur-[1px]"
-      >
-        {!reducedMotion ? <HeroParticles className="h-full w-full" /> : null}
-      </div>
-      {children}
-    </>
+    <div data-hero-scene className="pointer-events-none absolute inset-0 z-[1] opacity-45" aria-hidden>
+      {!reducedMotion ? <HeroParticles active={active} /> : null}
+    </div>
   );
 }

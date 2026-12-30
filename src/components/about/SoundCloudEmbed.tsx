@@ -1,38 +1,28 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useInView } from "@/hooks/useInView";
 
 const SOUNDCLOUD_EMBED =
   "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2169952617&color=%230563bb&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true&visual=true";
 
 export function SoundCloudEmbed() {
   const t = useTranslations("about");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
-  if (!mounted) {
-    return (
-      <div
-        className="h-[166px] w-full animate-pulse bg-surface-muted"
-        aria-hidden
-      />
-    );
-  }
+  const { ref, isInView } = useInView({ rootMargin: "250px" });
 
   return (
     <div className="overflow-hidden rounded-xl border border-border">
-      <iframe
-        title={t("soundcloudTitle")}
-        src={SOUNDCLOUD_EMBED}
-        className="h-[166px] w-full border-0"
-        loading="lazy"
-        allow="autoplay"
-      />
+      <div ref={ref} className="h-[166px] w-full bg-surface-muted">
+        {isInView && (
+          <iframe
+            title={t("soundcloudTitle")}
+            src={SOUNDCLOUD_EMBED}
+            className="h-full w-full border-0"
+            loading="lazy"
+            allow="autoplay"
+          />
+        )}
+      </div>
       <p className="border-t border-border bg-surface-muted px-3 py-2 text-xs text-secondary">
         <a
           href="https://soundcloud.com/tjxkpulse"

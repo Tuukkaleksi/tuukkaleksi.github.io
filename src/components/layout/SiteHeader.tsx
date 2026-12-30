@@ -49,10 +49,11 @@ export function SiteHeader() {
   const tSite = useTranslations("site");
   const pathname = usePathname();
   const isHomePage = pathname === "/";
-  const isMarketPage = pathname === "/market";
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeId, setActiveId] = useState<NavId>("hero");
-  const scrollLockRef = useRef(false);
+  const [sectionId, setSectionId] = useState<NavId>("hero");
+  const activeId = isHomePage ? sectionId : pathname.split("/")[1];
+  const scrollLockUntil = useRef(0);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   const navItems = useMemo(
     () =>
@@ -67,8 +68,8 @@ export function SiteHeader() {
 
   const handleNavClick = useCallback((id: NavId) => {
     setMobileOpen(false);
-    setActiveId(id);
-    scrollLockRef.current = true;
+    setSectionId(id);
+    scrollLockUntil.current = performance.now() + 1100;
 
     const target = document.getElementById(id);
     const lenis = getActiveLenis();
@@ -87,39 +88,40 @@ export function SiteHeader() {
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, "", nextHash);
     }
-
-    window.setTimeout(() => {
-      scrollLockRef.current = false;
-    }, 900);
   }, []);
 
   useEffect(() => {
-    if (isMarketPage) {
-      setActiveId("market");
-      return;
-    }
-
-    const syncFromHash = () => {
-      setActiveId(getActiveIdFromHash());
+    if (!mobileOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        menuButton.current?.focus();
+      }
     };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileOpen]);
 
-    syncFromHash();
+  useEffect(() => {
+    if (!isHomePage) return;
+    const syncFromHash = () => {
+      const id = getActiveIdFromHash();
+      setSectionId(id);
+      // Initial hash navigation must finish before scroll animations measure the page.
+      if (id !== "hero") {
+        document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    };
+    const frame = requestAnimationFrame(syncFromHash);
     window.addEventListener("hashchange", syncFromHash);
-    return () => window.removeEventListener("hashchange", syncFromHash);
-  }, [isMarketPage]);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", syncFromHash);
+    };
+  }, [isHomePage]);
 
   useEffect(() => {
-    if (isMarketPage) return;
-
-    const hash = getActiveIdFromHash();
-    if (hash !== "hero") {
-      requestAnimationFrame(() => {
-        document.getElementById(hash)?.scrollIntoView({ block: "start" });
-      });
-    }
-  }, [isMarketPage]);
-
-  useEffect(() => {
+    if (!isHomePage) return;
     const sections = navItems
       .filter((item) => !item.isRoute)
       .map((item) => document.getElementById(item.id))
@@ -127,33 +129,34 @@ export function SiteHeader() {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (scrollLockRef.current) return;
+        if (performance.now() < scrollLockUntil.current) return;
 
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible?.target.id && isNavId(visible.target.id)) {
-          setActiveId(visible.target.id);
+          setSectionId(visible.target.id);
         }
       },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.25, 0.5] },
+      { rootMargin: "-30% 0px -55% 0px", threshold: 0 },
     );
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [navItems]);
+  }, [isHomePage, navItems]);
 
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border/80 bg-surface/90 backdrop-blur-md lg:hidden">
         <div className="flex h-14 items-center justify-between gap-2 px-4">
-          <Link href="/" className="min-w-0 truncate font-display text-sm font-semibold tracking-wide">
+          <Link href="/" onClick={() => setMobileOpen(false)} className="min-w-0 truncate font-display text-sm font-semibold tracking-wide">
             {tSite("name")}
           </Link>
           <div className="flex shrink-0 items-center gap-2">
             <LocaleSwitcher compact />
             <ThemeToggle />
             <button
+              ref={menuButton}
               type="button"
               className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground"
               aria-expanded={mobileOpen}
@@ -161,12 +164,12 @@ export function SiteHeader() {
               onClick={() => setMobileOpen((o) => !o)}
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              <span className="sr-only">{tNav("openMenu")}</span>
+              <span className="sr-only">{tNav(mobileOpen ? "closeMenu" : "openMenu")}</span>
             </button>
           </div>
         </div>
         {mobileOpen ? (
-          <nav id="mobile-nav" className="border-t border-border bg-surface px-2 pb-4">
+          <nav id="mobile-nav" aria-label={tNav("mainMenu")} className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-surface px-2 pb-4">
             <ul className="space-y-1">
               {navItems.map((item) => {
                 const Icon = navIcons[item.id] ?? Home;
@@ -175,12 +178,10 @@ export function SiteHeader() {
                   <li key={item.id}>
                     <Link
                       href={item.href}
+                      aria-current={isActive ? "location" : undefined}
                       onClick={(e) => {
-                        if (item.isRoute) {
-                          setMobileOpen(false);
-                          return;
-                        }
-                        if (!isHomePage) return;
+                        setMobileOpen(false);
+                        if (item.isRoute || !isHomePage) return;
                         e.preventDefault();
                         handleNavClick(item.id);
                       }}
@@ -217,8 +218,9 @@ export function SiteHeader() {
               <Link
                 key={item.id}
                 href={item.href}
+                aria-current={isActive ? "location" : undefined}
                 onClick={(e) => {
-                  if (item.isRoute) return;
+                  if (item.isRoute || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                   if (!isHomePage) return;
                   e.preventDefault();
                   handleNavClick(item.id);

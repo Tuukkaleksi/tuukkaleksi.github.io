@@ -20,6 +20,8 @@
     "market": "Palvelut",
     "mainMenu": "Päävalikko",
     "openMenu": "Avaa valikko",
+    "closeMenu": "Sulje valikko",
+    "backToTop": "Takaisin ylös",
     "home": "Etusivu"
   },
   "preferences": {
@@ -213,14 +215,15 @@
       "successTitle": "Viesti lähetetty",
       "successBody": "Kiitos yhteydenotosta. Palaan asiaan mahdollisimman pian.",
       "sendAnother": "Lähetä toinen viesti",
-      "notConfigured": "Lomaketta ei ole vielä konfiguroitu palvelimella (API-avaimet puuttuvat).",
+      "notConfigured": "Lomake ei ole käytettävissä. Ota yhteyttä somelinkkien kautta.",
+      "retry": "Yritä uudelleen",
       "errors": {
         "UNKNOWN": "Jokin meni pieleen. Yritä myöhemmin uudelleen.",
         "NETWORK": "Palvelimeen ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.",
         "VALIDATION": "Tarkista lomakkeen kentät ja yritä uudelleen.",
         "RATE_LIMIT": "Liian monta viestiä. Odota tunti ja yritä uudelleen.",
         "BOT_DETECTED": "Lähetys estettiin.",
-        "TOKEN_INVALID": "Istunto vanhentui. Päivitä sivu ja yritä uudelleen.",
+        "TOKEN_INVALID": "Istunto vanhentui. Odota muutama sekunti ja lähetä uudelleen.",
         "TIMING_INVALID": "Odota hetki ennen lähettämistä.",
         "SPAM_DETECTED": "Viestiä ei voitu lähettää. Poista ylimääräiset linkit tai mainossisältö.",
         "TURNSTILE_FAILED": "Turvatarkistus epäonnistui. Yritä uudelleen.",
@@ -306,12 +309,9 @@
           {
             "label": "Teknologia",
             "value": "TypeScript · Canvas 2D · Next.js · Neon Postgres"
-          },
-          {
-            "label": "Pelaa",
-            "value": "Avaa Neon Drift"
           }
-        ]
+        ],
+        "play": { "label": "Pelaa", "value": "Avaa Neon Drift" }
       },
       "eternal-cry": {
         "title": "Eternal-Cry",

@@ -5,6 +5,8 @@ import { getSecurityHeaders } from "./src/lib/security/csp";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  // Keep loopback IPs intact so next-intl's /fi rewrites stay on the same origin.
+  skipProxyUrlNormalize: true,
   images: {
     formats: ["image/avif", "image/webp"],
   },

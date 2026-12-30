@@ -2,7 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { motion, useSpring, useTransform } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { useInView } from "@/hooks/useInView";
 import { HeroKineticTitle } from "@/components/hero/HeroKineticTitle";
 import { HeroScrollScene } from "@/components/hero/HeroScrollScene";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -13,43 +14,42 @@ import { Link } from "@/i18n/navigation";
 import { heroParallaxSpring } from "@/lib/motion";
 import { socialLinks } from "@/content/social-links";
 
-export function Hero() {
-  const t = useTranslations("hero");
+function HeroRole({ animate }: { animate: boolean }) {
   const tSite = useTranslations("site");
   const roles = tSite.raw("typedRoles") as string[];
   const [roleIndex, setRoleIndex] = useState(0);
-  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    if (!animate || roles.length < 2) return;
+    const interval = setInterval(() => {
+      setRoleIndex((i) => (i + 1) % roles.length);
+    }, 3500);
+    return () => clearInterval(interval);
+  }, [animate, roles.length]);
+
+  return (
+    <p className="mt-6 text-lg text-white/85 sm:text-xl">
+      <span className={`inline-block min-w-[10ch] font-medium text-sky-300 dark:text-sky-400 ${animate && roles.length > 1 ? "hero-role" : ""}`}>
+        {roles[roleIndex]}
+      </span>
+    </p>
+  );
+}
+
+export function Hero() {
+  const t = useTranslations("hero");
+  const tSite = useTranslations("site");
   const reducedMotion = useReducedMotion();
   const mouse = useMousePosition();
-  const heroRef = useRef<HTMLElement>(null);
+  const { ref: heroRef, isInView } = useInView<HTMLElement>({ threshold: 0, once: false });
+  const animate = isInView && !reducedMotion;
 
-  const springX = useSpring(0, heroParallaxSpring);
-  const springY = useSpring(0, heroParallaxSpring);
-  const parallaxX = useTransform(springX, (v) => v * 28);
-  const parallaxY = useTransform(springY, (v) => v * 20);
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    springX.set((mouse.x - 0.5) * 2);
-    springY.set((mouse.y - 0.5) * 2);
-  }, [mouse.x, mouse.y, reducedMotion, springX, springY]);
-
-  useEffect(() => {
-    let timeoutId: ReturnType<typeof setTimeout>;
-
-    const interval = setInterval(() => {
-      setVisible(false);
-      timeoutId = setTimeout(() => {
-        setRoleIndex((i) => (i + 1) % roles.length);
-        setVisible(true);
-      }, 280);
-    }, 3200);
-
-    return () => {
-      clearInterval(interval);
-      clearTimeout(timeoutId);
-    };
-  }, [roles.length]);
+  const springX = useSpring(mouse.x, heroParallaxSpring);
+  const springY = useSpring(mouse.y, heroParallaxSpring);
+  const parallaxX = useTransform(springX, (v) => (v - 0.5) * 56);
+  const parallaxY = useTransform(springY, (v) => (v - 0.5) * 40);
+  const glowX = useTransform(mouse.x, (v) => `${v * 100}vw`);
+  const glowY = useTransform(mouse.y, (v) => `${v * 100}vh`);
 
   return (
     <section
@@ -57,14 +57,18 @@ export function Hero() {
       id="hero"
       className="hero-section relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 pt-16 text-white lg:pt-0"
     >
-      <HeroScrollScene triggerRef={heroRef} />
+      <HeroScrollScene triggerRef={heroRef} active={animate} />
       <motion.div
         className="hero-gradient pointer-events-none absolute inset-0 z-[2]"
         aria-hidden
-        style={reducedMotion ? undefined : { x: parallaxX, y: parallaxY }}
+        style={animate ? { x: parallaxX, y: parallaxY } : undefined}
       />
-      {!reducedMotion ? (
-        <div className="hero-mouse-glow pointer-events-none absolute inset-0 z-[2]" aria-hidden />
+      {animate ? (
+        <motion.div
+          className="hero-mouse-glow pointer-events-none absolute z-[2] lg:-ml-20 xl:-ml-24"
+          style={{ x: glowX, y: glowY }}
+          aria-hidden
+        />
       ) : null}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-32 bg-gradient-to-t from-background to-transparent"
@@ -75,15 +79,7 @@ export function Hero() {
           {t("eyebrow")}
         </p>
         <HeroKineticTitle text={tSite("name")} />
-        <p className="mt-6 text-lg text-white/85 sm:text-xl">
-          <span
-            className={`inline-block min-w-[10ch] font-medium text-sky-300 transition-opacity duration-300 dark:text-sky-400 ${
-              visible ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            {roles[roleIndex]}
-          </span>
-        </p>
+        <HeroRole animate={animate} />
         <Link
           href="/portfolio/eternal-cry"
           className="group/announce mt-5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-medium uppercase tracking-[0.15em] text-white/60 transition-colors hover:text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/50"

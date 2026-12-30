@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useMessages, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { PortfolioBackground } from "@/components/portfolio/PortfolioBackground";
 import { PortfolioParallaxImage } from "@/components/portfolio/PortfolioParallaxImage";
@@ -9,14 +9,14 @@ import { GsapReveal } from "@/components/ui/GsapReveal";
 import { GsapSectionHeading } from "@/components/ui/GsapSectionHeading";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Link } from "@/i18n/navigation";
-import { getProjectsFromMessages } from "@/lib/projects";
+import { refreshScrollTriggersDebounced } from "@/lib/gsap/refresh";
 import { gentleSpring, motionTransition, scaleTap } from "@/lib/motion";
-import type { ProjectCategory } from "@/types";
+import type { ProjectCategory, ProjectMeta } from "@/types";
 
-export function Portfolio() {
+type ProjectPreview = Pick<ProjectMeta, "slug" | "title" | "subtitle" | "category" | "coverImage">;
+
+export function Portfolio({ projects }: { projects: ProjectPreview[] }) {
   const t = useTranslations("portfolio");
-  const messages = useMessages() as Parameters<typeof getProjectsFromMessages>[0];
-  const projects = useMemo(() => getProjectsFromMessages(messages), [messages]);
   const [activeFilter, setActiveFilter] = useState<"all" | ProjectCategory>("all");
   const reducedMotion = useReducedMotion();
 
@@ -50,7 +50,12 @@ export function Portfolio() {
                 <motion.button
                   key={filter.id}
                   type="button"
-                  onClick={() => setActiveFilter(filter.id)}
+                  onClick={() => {
+                    if (isActive) return;
+                    setActiveFilter(filter.id);
+                    if (!reducedMotion) refreshScrollTriggersDebounced();
+                  }}
+                  aria-pressed={isActive}
                   className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     isActive
                       ? "text-white"

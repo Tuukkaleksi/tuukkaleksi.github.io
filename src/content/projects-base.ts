@@ -5,11 +5,13 @@ export type ProjectBase = {
   category: ProjectCategory;
   coverImage: string;
   images: string[];
+  playUrl?: string;
 };
 
 export const projectBases: ProjectBase[] = [
   {
     slug: "neon-drift",
+    playUrl: process.env.NEXT_PUBLIC_NEON_DRIFT_URL?.trim(),
     category: "projects",
     coverImage: "/images/portfolio/neon-drift-cover.svg",
     images: ["/images/portfolio/neon-drift-cover.svg"],
@@ -47,16 +49,3 @@ export const projectBases: ProjectBase[] = [
     ],
   },
 ];
-
-const neonDriftPlayUrl = process.env.NEXT_PUBLIC_NEON_DRIFT_URL?.trim();
-
-export const projectMetaLinks: Record<
-  string,
-  { href?: string; value: string }[]
-> = {
-  "neon-drift": neonDriftPlayUrl
-    ? [{ value: "Play Neon Drift", href: neonDriftPlayUrl }]
-    : [],
-  "nothing-pending": [],
-  "the-archive-incident": [],
-};

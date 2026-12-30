@@ -4,42 +4,41 @@ import { CheckCircle2, Loader2, Mail, MessageSquare, Send, User } from "lucide-r
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { containsScriptPattern } from "@/lib/contact/schema";
-
-type ContactFormProps = {
-  formToken: string | null;
-  turnstileSiteKey?: string;
-};
+import { useInView } from "@/hooks/useInView";
+import { containsScriptPattern } from "@/lib/contact/shared";
+import { useContactSession } from "./useContactSession";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
 const MESSAGE_MIN = 20;
 const MESSAGE_MAX = 2000;
 
-export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
+export function ContactForm() {
+  const { ref, isInView } = useInView({ rootMargin: "600px", once: false });
+  return (
+    <div ref={ref}>
+      <ContactFields active={isInView} />
+    </div>
+  );
+}
+
+function ContactFields({ active }: { active: boolean }) {
   const t = useTranslations("contact.form");
   const locale = useLocale();
-  const startedAtRef = useRef(Date.now());
+  const [status, setStatus] = useState<FormStatus>("idle");
+  const sent = status === "success";
+  const { session, failed, ready, retry } = useContactSession(active && !sent);
+  const formToken = session?.formToken;
+  const turnstileSiteKey = session?.turnstileSiteKey;
   const turnstileRef = useRef<HTMLDivElement>(null);
   const turnstileWidgetId = useRef<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-  const [turnstileMountKey, setTurnstileMountKey] = useState(0);
-  const [turnstileReady, setTurnstileReady] = useState(!turnstileSiteKey);
-  const [status, setStatus] = useState<FormStatus>("idle");
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const [messageLen, setMessageLen] = useState(0);
   const formId = useId();
 
-  const configured = Boolean(formToken);
-
   useEffect(() => {
-    if (!turnstileSiteKey) return;
-    const frame = requestAnimationFrame(() => setTurnstileReady(true));
-    return () => cancelAnimationFrame(frame);
-  }, [turnstileSiteKey]);
-
-  useEffect(() => {
-    if (!turnstileSiteKey || !turnstileReady || !turnstileRef.current) return;
+    if (!turnstileSiteKey || sent || !turnstileRef.current) return;
 
     let cancelled = false;
 
@@ -73,7 +72,7 @@ export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
         turnstileWidgetId.current = null;
       }
     };
-  }, [turnstileSiteKey, turnstileMountKey, turnstileReady]);
+  }, [turnstileSiteKey, sent]);
 
   const resetTurnstile = useCallback(() => {
     if (turnstileWidgetId.current && window.turnstile) {
@@ -84,7 +83,7 @@ export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!configured || status === "submitting") return;
+    if (!ready || !formToken || status === "submitting") return;
 
     if (turnstileSiteKey && !turnstileToken) {
       setErrorCode("TURNSTILE_REQUIRED");
@@ -122,7 +121,6 @@ export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
       message,
       company: String(fd.get("company") ?? ""),
       formToken,
-      startedAt: startedAtRef.current,
       locale,
       turnstileToken: turnstileToken ?? undefined,
     };
@@ -136,6 +134,7 @@ export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
       const data = (await res.json()) as { ok?: boolean; error?: string };
 
       if (!res.ok || !data.ok) {
+        if (data.error === "TOKEN_INVALID") retry();
         setErrorCode(data.error ?? "UNKNOWN");
         setStatus("error");
         resetTurnstile();
@@ -145,8 +144,7 @@ export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
       setStatus("success");
       form.reset();
       setMessageLen(0);
-      startedAtRef.current = Date.now();
-      resetTurnstile();
+      setTurnstileToken(null);
     } catch {
       setErrorCode("NETWORK");
       setStatus("error");
@@ -154,7 +152,7 @@ export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
     }
   };
 
-  if (!configured) {
+  if (formToken === null) {
     return (
       <div className="rounded-xl border border-dashed border-amber-500/40 bg-amber-500/5 px-4 py-3 text-sm text-secondary">
         {t("notConfigured")}
@@ -173,8 +171,7 @@ export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
         <button
           type="button"
           onClick={() => {
-            setTurnstileToken(null);
-            setTurnstileMountKey((key) => key + 1);
+            retry();
             setStatus("idle");
           }}
           className="mt-6 text-sm font-semibold text-primary hover:text-primary-hover"
@@ -192,7 +189,7 @@ export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
     "pointer-events-none absolute left-4 top-4 z-10 origin-[0] -translate-y-3 scale-75 text-xs font-medium text-secondary transition-all peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-3 peer-focus:scale-75 peer-focus:text-primary";
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5" noValidate>
+    <form onSubmit={onSubmit} className="space-y-5">
       <p className="text-sm leading-relaxed text-secondary">{t("intro")}</p>
 
       {status === "error" && errorCode && (
@@ -200,7 +197,7 @@ export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
           role="alert"
           className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300"
         >
-          {t(`errors.${errorCode}`, { default: t("errors.UNKNOWN") })}
+          {t.has(`errors.${errorCode}`) ? t(`errors.${errorCode}`) : t("errors.UNKNOWN")}
         </div>
       )}
 
@@ -227,6 +224,8 @@ export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
             name="name"
             type="text"
             required
+            minLength={2}
+            maxLength={80}
             autoComplete="name"
             placeholder=" "
             className={inputClass}
@@ -245,6 +244,7 @@ export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
             name="email"
             type="email"
             required
+            maxLength={254}
             autoComplete="email"
             placeholder=" "
             className={inputClass}
@@ -265,6 +265,8 @@ export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
           name="subject"
           type="text"
           required
+          minLength={2}
+          maxLength={120}
           placeholder=" "
           className={inputClass}
         />
@@ -302,15 +304,22 @@ export function ContactForm({ formToken, turnstileSiteKey }: ContactFormProps) {
         </p>
       </div>
 
-      {turnstileSiteKey && turnstileReady ? (
+      {turnstileSiteKey ? (
         <div className="flex justify-center">
-          <div key={turnstileMountKey} ref={turnstileRef} />
+          <div ref={turnstileRef} />
         </div>
       ) : null}
 
+      {failed && (
+        <p role="alert" className="text-sm text-secondary">
+          {t("errors.NETWORK")}{" "}
+          <button type="button" className="prose-link" onClick={retry}>{t("retry")}</button>
+        </p>
+      )}
+
       <MagneticButton
         type="submit"
-        disabled={status === "submitting"}
+        disabled={!ready || status === "submitting"}
         className="group flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-primary/25 transition hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-70"
       >
         {status === "submitting" ? (

@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { fadeIn, gentleSpring, motionTransition, scaleTap, slideHorizontal } from "@/lib/motion";
+import { gentleSpring, motionTransition, scaleTap, slideHorizontal } from "@/lib/motion";
 
 type ProjectGalleryProps = {
   images: string[];
@@ -17,6 +17,7 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
   const t = useTranslations("gallery");
   const [index, setIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
   const reducedMotion = useReducedMotion();
   const tapProps = scaleTap(reducedMotion);
@@ -26,7 +27,7 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
       setDirection(delta > 0 ? 1 : -1);
       setIndex((i) => (i + delta + images.length) % images.length);
     },
-    [images.length, index],
+    [images.length],
   );
 
   const goTo = useCallback(
@@ -36,17 +37,6 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
     },
     [index],
   );
-
-  useEffect(() => {
-    if (!lightboxOpen) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setLightboxOpen(false);
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [lightboxOpen]);
 
   const slideVariants = slideHorizontal(direction, reducedMotion);
 
@@ -60,7 +50,11 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
         <button
           type="button"
           className="absolute inset-0 z-10 cursor-zoom-in"
-          onClick={() => setLightboxOpen(true)}
+          onClick={() => {
+            setLightboxOpen(true);
+            dialog.current?.showModal();
+          }}
+          aria-haspopup="dialog"
           aria-label={t("openImage", { title })}
         />
         <AnimatePresence mode="wait" initial={false}>
@@ -79,7 +73,8 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
               fill
               className="object-contain p-2"
               sizes="(max-width: 1024px) 100vw, 66vw"
-              priority
+              loading="eager"
+              fetchPriority="high"
             />
           </motion.div>
         </AnimatePresence>
@@ -136,6 +131,7 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
                   whileHover={reducedMotion ? undefined : { scale: 1.2 }}
                   transition={motionTransition(reducedMotion, gentleSpring)}
                   aria-label={t("slide", { index: i + 1 })}
+                  aria-current={i === index ? "true" : undefined}
                 />
               ))}
             </div>
@@ -143,48 +139,47 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
         ) : null}
       </motion.div>
 
-      <AnimatePresence>
-        {lightboxOpen ? (
+      <dialog
+        ref={dialog}
+        aria-label={t("dialog")}
+        className="fixed inset-0 m-auto h-dvh max-h-none w-screen max-w-none bg-transparent p-4 backdrop:bg-black/90 open:flex open:items-center open:justify-center"
+        onClose={() => setLightboxOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") go(-1);
+          if (event.key === "ArrowRight") go(1);
+        }}
+      >
+        <motion.button
+          type="button"
+          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+          onClick={() => dialog.current?.close()}
+          aria-label={t("close")}
+          whileHover={reducedMotion ? undefined : { rotate: 90, scale: 1.05 }}
+          whileTap={reducedMotion ? undefined : { scale: 0.95 }}
+          transition={gentleSpring}
+        >
+          <X className="h-5 w-5" />
+        </motion.button>
+        {lightboxOpen && (
           <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t("dialog")}
-            variants={fadeIn}
-            initial="hidden"
-            animate="visible"
-            exit="hidden"
-            transition={motionTransition(reducedMotion, { duration: 0.25 })}
+            className="relative h-[80dvh] w-full max-w-5xl"
+            initial={reducedMotion ? false : { opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={motionTransition(reducedMotion, gentleSpring)}
           >
-            <motion.button
-              type="button"
-              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
-              onClick={() => setLightboxOpen(false)}
-              aria-label={t("close")}
-              whileHover={reducedMotion ? undefined : { rotate: 90, scale: 1.05 }}
-              whileTap={reducedMotion ? undefined : { scale: 0.95 }}
-              transition={gentleSpring}
-            >
-              <X className="h-5 w-5" />
-            </motion.button>
-            <motion.div
-              className="relative h-[80vh] w-full max-w-5xl"
-              initial={reducedMotion ? false : { opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={reducedMotion ? undefined : { opacity: 0, scale: 0.95 }}
-              transition={motionTransition(reducedMotion, gentleSpring)}
-            >
-              <Image
-                src={images[index]}
-                alt={t("enlargedAlt", { title })}
-                fill
-                className="object-contain"
-                sizes="100vw"
-              />
-            </motion.div>
+            <Image
+              src={images[index]}
+              alt={t("enlargedAlt", { title })}
+              fill
+              className="object-contain"
+              sizes="(max-width: 1024px) 100vw, 1024px"
+            />
           </motion.div>
-        ) : null}
-      </AnimatePresence>
+        )}
+      </dialog>
     </>
   );
 }

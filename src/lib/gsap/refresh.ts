@@ -7,7 +7,8 @@ let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 export function refreshScrollTriggers() {
   if (typeof window === "undefined") return;
   ensureGsapRegistered();
-  ScrollTrigger.refresh();
+  // Let any native smooth scroll finish before measuring and restoring positions.
+  ScrollTrigger.refresh(true);
 }
 
 export function refreshScrollTriggersDebounced(delayMs = 120) {

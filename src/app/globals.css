@@ -55,6 +55,10 @@ html.lenis {
   scroll-behavior: auto !important;
 }
 
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -91,6 +95,17 @@ body {
 
 .hero-gradient {
   background: radial-gradient(ellipse at top, var(--hero-gradient), transparent 55%);
+}
+
+@keyframes hero-role-fade {
+  0%, 100% { opacity: 0; }
+  8%, 92% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-role {
+    animation: hero-role-fade 3.5s ease-in-out infinite;
+  }
 }
 
 /* Section ambient backgrounds (portfolio, skills, etc.) */
@@ -244,8 +259,6 @@ body {
 }
 
 .mouse-ambient-layer {
-  --mouse-x: 0.5;
-  --mouse-y: 0.5;
   mix-blend-mode: soft-light;
 }
 
@@ -255,9 +268,12 @@ body {
 
 .mouse-spotlight {
   position: absolute;
-  inset: 0;
+  left: -416px;
+  top: -416px;
+  width: 832px;
+  height: 832px;
   background: radial-gradient(
-    640px circle at var(--mouse-px, 50%) var(--mouse-py, 50%),
+    640px circle,
     color-mix(in srgb, var(--primary) 8%, transparent),
     transparent 65%
   );
@@ -279,27 +295,23 @@ body {
   width: 28rem;
   height: 28rem;
   background: color-mix(in srgb, var(--primary) 45%, transparent);
-  transform: translate(
-    calc((var(--mouse-x) - 0.5) * 40px),
-    calc((var(--mouse-y) - 0.5) * 32px)
-  );
 }
 
 .hero-mouse-glow {
+  left: -328px;
+  top: -328px;
+  width: 656px;
+  height: 656px;
   background: radial-gradient(
-    480px circle at var(--mouse-px, 50%) var(--mouse-py, 50%),
+    480px circle,
     rgba(90, 180, 255, 0.12),
     transparent 68%
   );
 }
 
-@media (hover: none), (pointer: coarse) {
-  .mouse-ambient-layer {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .hero-mouse-glow,
   .mouse-ambient-layer {
     display: none;
   }

@@ -1,9 +1,6 @@
 import { getRequestConfig } from "next-intl/server";
 import { hasLocale } from "next-intl";
-import { routing } from "./routing";
-
-/** Shared default for server and client (avoids ENVIRONMENT_FALLBACK). */
-export const defaultTimeZone = "Europe/Helsinki";
+import { defaultTimeZone, routing } from "./routing";
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;

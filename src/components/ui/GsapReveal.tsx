@@ -53,7 +53,7 @@ export function GsapReveal({
         },
       );
     },
-    { scope: ref, dependencies: [reducedMotion, delay, direction] },
+    { scope: ref, dependencies: [reducedMotion, delay, direction], revertOnUpdate: true },
   );
 
   return (

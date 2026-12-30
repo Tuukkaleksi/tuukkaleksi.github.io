@@ -53,12 +53,12 @@ export function GsapSectionHeading({ title, description }: GsapSectionHeadingPro
         );
       }
     },
-    { scope: ref, dependencies: [reducedMotion, title, description] },
+    { scope: ref, dependencies: [reducedMotion, title, description], revertOnUpdate: true },
   );
 
   return (
     <div ref={ref} className="mb-16 text-center lg:mb-20">
-      <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h2 aria-label={title} className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
         {words.map((word, index) => (
           <span key={`${word}-${index}`} className="mr-[0.28em] inline-block overflow-hidden align-top">
             <span data-title-word className="inline-block">

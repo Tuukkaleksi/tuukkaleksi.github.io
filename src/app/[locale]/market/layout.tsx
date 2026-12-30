@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { buildSocialMetadata } from "@/lib/seo/metadata";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { routing } from "@/i18n/routing";
 
 type LayoutProps = {
@@ -19,11 +19,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
   const title = t("meta.title");
   const description = t("meta.description");
 
-  return {
-    title,
-    description,
-    ...buildSocialMetadata({ title, description }),
-  };
+  return buildPageMetadata({ locale, path: "/market", title, description });
 }
 
 export default async function MarketLayout({ children, params }: LayoutProps) {

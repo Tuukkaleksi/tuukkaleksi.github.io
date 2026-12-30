@@ -4,7 +4,6 @@ import { useGSAP } from "@gsap/react";
 import Image from "next/image";
 import { useRef } from "react";
 import { ensureGsapRegistered, gsap } from "@/lib/gsap/register";
-import { refreshScrollTriggersDebounced } from "@/lib/gsap/refresh";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type PortfolioParallaxImageProps = {
@@ -43,7 +42,7 @@ export function PortfolioParallaxImage({ src, alt }: PortfolioParallaxImageProps
         },
       );
     },
-    { scope: containerRef, dependencies: [reducedMotion] },
+    { scope: containerRef, dependencies: [reducedMotion], revertOnUpdate: true },
   );
 
   return (
@@ -54,8 +53,7 @@ export function PortfolioParallaxImage({ src, alt }: PortfolioParallaxImageProps
           alt={alt}
           fill
           className="object-cover transition duration-500 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          onLoad={() => refreshScrollTriggersDebounced()}
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1312px) 33vw, 368px"
         />
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-primary/10 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />

@@ -27,7 +27,7 @@ A bilingual portfolio built with Next.js — one polished surface for background
 | **Content** | Projects, copy, and metadata in typed modules and translation files — no layout edits for new work |
 | **Contact** | Server-side form with HMAC tokens, rate limiting, honeypot, spam heuristics, and optional Cloudflare Turnstile |
 | **Quality** | Open Graph metadata, sitemap, robots.txt, legacy URL redirects, accessible focus states |
-| **Pipeline** | GitHub Actions — lint, typecheck, production build |
+| **Checks** | ESLint, TypeScript, Vitest and a production build |
 
 ---
 
@@ -36,7 +36,7 @@ A bilingual portfolio built with Next.js — one polished surface for background
 <p>
   <img src="https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js" alt="Next.js 16" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind-4-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
   <img src="https://img.shields.io/badge/next--intl-i18n-000?style=flat-square" alt="next-intl" />
 </p>
@@ -46,8 +46,9 @@ A bilingual portfolio built with Next.js — one polished surface for background
 | Framework | Next.js 16 (App Router) |
 | Language | TypeScript |
 | UI | React 19, Tailwind CSS 4, Lucide |
+| Motion | GSAP, Lenis, Motion and Three.js |
 | i18n | next-intl (Finnish default, English) |
-| Email | Resend (contact + optional auth flows) |
+| Email | Resend for the contact form |
 | Tooling | ESLint, Turbopack, Vitest |
 
 ---
@@ -72,12 +73,12 @@ A bilingual portfolio built with Next.js — one polished surface for background
 
 ## Local development
 
-**Requirements:** Node.js 20+ (22 recommended for CI parity), npm
+Use Node.js 22.12+ and npm. The toolchain also supports Node.js 20.19+ on the 20.x line.
 
 ```bash
 git clone https://github.com/Tuukkaleksi/tuukkaleksi.github.io.git
 cd tuukkaleksi.github.io
-npm install
+npm ci
 cp .env.example .env.local
 ```
 
@@ -95,7 +96,6 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript (no emit) |
 | `npm run test` | Vitest |
-| `npm run db:migrate` | Database migrations (Neon Drift features) |
 
 ---
 
@@ -105,17 +105,18 @@ Copy [`.env.example`](./.env.example) to `.env.local`. Never commit secrets.
 
 | Variable | Required | Role |
 |----------|----------|------|
-| `NEXT_PUBLIC_SITE_URL` | Yes | Canonical URL — metadata, sitemap, callbacks |
+| `NEXT_PUBLIC_SITE_URL` | Yes | Canonical URL for metadata and sitemap |
 | `CONTACT_FORM_SECRET` | Contact form | HMAC secret (`openssl rand -base64 32`) |
 | `CONTACT_TO_EMAIL` | Contact form | Inbox for messages |
+| `CONTACT_FROM_EMAIL` | Optional | Sender address for Resend |
 | `RESEND_API_KEY` | Contact form | Resend API key |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Optional | Cloudflare Turnstile (client) |
 | `TURNSTILE_SECRET_KEY` | Optional | Turnstile verification (server) |
 | `NEXT_PUBLIC_NEON_DRIFT_URL` | Optional | External play link for Neon Drift |
-| `DATABASE_URL` | Neon Drift | Postgres connection string |
-| `BETTER_AUTH_SECRET` | Neon Drift auth | Auth secret |
-| `BETTER_AUTH_URL` | Neon Drift auth | Auth base URL |
-| `NEON_DRIFT_SECRET` | Leaderboard | HMAC for run tokens |
+
+The static homepage requests a fresh token from `GET /api/contact` when the form approaches the viewport. Keep this endpoint uncached. Configure both Turnstile keys to enable verification. Rate limits apply per server process and reset when it restarts.
+
+The hero loads Three.js only on demand. It skips WebGL rendering for reduced motion and pauses when the hero leaves the viewport.
 
 ---
 

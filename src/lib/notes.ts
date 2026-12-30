@@ -1,6 +1,15 @@
 import { noteBases } from "@/content/notes-base";
 import type { NoteMeta } from "@/types";
 
+export function formatNoteDate(iso: string, locale: string) {
+  return new Intl.DateTimeFormat(locale === "fi" ? "fi-FI" : "en-GB", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(iso));
+}
+
 type NoteTranslation = {
   title: string;
   excerpt: string;

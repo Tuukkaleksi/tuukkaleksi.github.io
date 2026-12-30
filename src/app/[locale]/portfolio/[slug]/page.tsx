@@ -9,7 +9,7 @@ import { routing } from "@/i18n/routing";
 import { getMessagesForLocale } from "@/i18n/messages";
 import type { Locale } from "@/i18n/routing";
 import { getAllProjectSlugs, getProjectsFromMessages } from "@/lib/projects";
-import { buildSocialMetadata } from "@/lib/seo/metadata";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildCreativeWorkJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -33,15 +33,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!project) return { title: t("notFound") };
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: `/portfolio/${slug}`,
     title: project.title,
     description: project.description,
-    ...buildSocialMetadata({
-      title: project.title,
-      description: project.description,
-      images: [project.coverImage],
-    }),
-  };
+    images: [project.coverImage],
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps) {

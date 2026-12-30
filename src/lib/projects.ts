@@ -1,4 +1,4 @@
-import { projectBases, projectMetaLinks } from "@/content/projects-base";
+import { projectBases } from "@/content/projects-base";
 import type { ProjectCaseStudy, ProjectMeta } from "@/types";
 
 type ProjectTranslation = {
@@ -7,6 +7,7 @@ type ProjectTranslation = {
   description: string;
   descriptionTitle?: string;
   meta: { label: string; value: string }[];
+  play?: { label: string; value: string };
   caseStudy?: ProjectCaseStudy;
 };
 
@@ -15,13 +16,10 @@ export function getProjectsFromMessages(
 ): ProjectMeta[] {
   return projectBases.map((base) => {
     const translation = messages.projects.items[base.slug];
-    const links = projectMetaLinks[base.slug] ?? [];
-
-    const meta = translation.meta.map((row, index) => ({
-      label: row.label,
-      value: links[index]?.value ?? row.value,
-      href: links[index]?.href,
-    }));
+    const meta: ProjectMeta["meta"] = [...translation.meta];
+    if (translation.play && base.playUrl) {
+      meta.push({ ...translation.play, href: base.playUrl });
+    }
 
     return {
       slug: base.slug,

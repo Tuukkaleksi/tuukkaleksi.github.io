@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { fadeUp, motionTransition, premiumEase, premiumTween } from "@/lib/motion";
+import { fadeUp, motionTransition, premiumEase } from "@/lib/motion";
 import { scrollRevealViewport } from "@/components/ui/ScrollReveal";
 
 type AnimatedSectionHeadingProps = {

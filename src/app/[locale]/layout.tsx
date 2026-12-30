@@ -10,7 +10,7 @@ import { AppProviders } from "@/components/providers/AppProviders";
 import { MouseAmbientLayer } from "@/components/ui/MouseAmbientLayer";
 import { themeInitScript } from "@/components/theme/theme-init-script";
 import { routing, type Locale } from "@/i18n/routing";
-import { DEFAULT_OG_IMAGE, buildSocialMetadata } from "@/lib/seo/metadata";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/lib/site";
 import "../globals.css";
 
@@ -39,37 +39,17 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "site" });
 
-  const languages: Record<string, string> = {};
-  for (const loc of routing.locales) {
-    const path = loc === routing.defaultLocale ? "" : `/${loc}`;
-    languages[loc] = `${siteConfig.url}${path}`;
-  }
-
   const title = t("title");
   const description = t("description");
-  const social = buildSocialMetadata({ title, description });
 
   return {
+    ...buildPageMetadata({ locale, path: "", title, description }),
     metadataBase: new URL(siteConfig.url),
     title: {
       default: title,
       template: `%s | ${t("name")}`,
     },
-    description,
-    alternates: {
-      canonical: languages[locale as Locale],
-      languages,
-    },
     manifest: "/site.webmanifest",
-    openGraph: {
-      ...social.openGraph,
-      url: languages[locale as Locale],
-      siteName: t("name"),
-      locale: locale === "fi" ? "fi_FI" : "en_US",
-      type: "website",
-      images: [{ url: DEFAULT_OG_IMAGE }],
-    },
-    twitter: social.twitter,
     robots: { index: true, follow: true },
     icons: { icon: "/images/favicon.png" },
   };
@@ -83,7 +63,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   }
 
   setRequestLocale(locale);
-  const messages = await getMessages();
+  // Keep the full articles, case studies and résumé on the server.
+  const { site, nav, preferences, hero, impactMetrics, about, skills, portfolio, contact, gallery, market } =
+    await getMessages();
+  const messages = { site, nav, preferences, hero, impactMetrics, about, skills, portfolio, contact, gallery, market };
 
   return (
     <html

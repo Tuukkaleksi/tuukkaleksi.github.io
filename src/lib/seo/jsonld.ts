@@ -1,11 +1,7 @@
 import { socialLinks } from "@/content/social-links";
-import { routing, type Locale } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
+import { localeUrl } from "./metadata";
 import { siteConfig } from "@/lib/site";
-
-function localeUrl(locale: Locale, path = ""): string {
-  const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
-  return `${siteConfig.url}${prefix}${path}`;
-}
 
 export function buildHomeJsonLd(locale: Locale, name: string, description: string) {
   const url = localeUrl(locale);

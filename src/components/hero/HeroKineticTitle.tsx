@@ -1,7 +1,7 @@
 "use client";
 
 import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { ensureGsapRegistered, gsap } from "@/lib/gsap/register";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -36,24 +36,28 @@ export function HeroKineticTitle({ text }: HeroKineticTitleProps) {
         },
       );
     },
-    { scope: ref, dependencies: [reducedMotion, text] },
+    { scope: ref, dependencies: [reducedMotion, text], revertOnUpdate: true },
   );
 
   return (
     <h1
       ref={ref}
+      aria-label={text}
       className="font-display text-5xl font-bold leading-[0.95] tracking-tighter sm:text-7xl md:text-8xl lg:text-9xl"
     >
       {words.map((word, wordIndex) => (
-        <span key={`${word}-${wordIndex}`} className="mr-[0.3em] inline-block whitespace-nowrap">
-          {word.split("").map((char, charIndex) => (
-            <span key={`${wordIndex}-${charIndex}`} className="inline-block overflow-hidden align-top">
-              <span data-hero-char className="inline-block">
-                {char}
+        <Fragment key={`${word}-${wordIndex}`}>
+          {wordIndex > 0 && " "}
+          <span className="inline-block whitespace-nowrap">
+            {word.split("").map((char, charIndex) => (
+              <span key={charIndex} className="inline-block overflow-hidden align-top">
+                <span data-hero-char className="inline-block">
+                  {char}
+                </span>
               </span>
-            </span>
-          ))}
-        </span>
+            ))}
+          </span>
+        </Fragment>
       ))}
     </h1>
   );
