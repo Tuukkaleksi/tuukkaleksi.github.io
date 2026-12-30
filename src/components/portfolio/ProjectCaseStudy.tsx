@@ -16,8 +16,8 @@ export async function ProjectCaseStudy({ caseStudy }: ProjectCaseStudyProps) {
   ];
 
   return (
-    <div className="mt-10 space-y-6">
-      <h2 className="font-display text-2xl font-bold tracking-tight">{caseStudy.title}</h2>
+    <div className="case-study">
+      <h2 className="mb-8">{caseStudy.title}</h2>
 
       <div className="grid gap-6 lg:grid-cols-2">
         {sections.map((section) => (

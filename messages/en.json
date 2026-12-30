@@ -1,28 +1,29 @@
 {
   "site": {
     "name": "Tuukka Pitkänen",
-    "title": "Tuukka Pitkänen — Portfolio",
-    "description": "Portfolio of Tuukka Pitkänen: web development, React, programming projects, and collaboration details.",
-    "location": "Oulu, Finland",
-    "typedRoles": [
-      "Enthusiastic",
-      "Designer",
-      "Developer"
-    ]
+    "title": "Tuukka Pitkänen | Web & Game Developer in Oulu, Finland",
+    "description": "Explore Tuukka Pitkänen’s indie games and React projects. I design and develop websites and web apps for businesses from Oulu, Finland.",
+    "location": "Oulu, Finland"
   },
   "nav": {
     "hero": "Home",
     "about": "About",
     "resume": "Résumé",
-    "portfolio": "Portfolio",
+    "portfolio": "Projects",
     "notes": "Notes",
-    "contact": "Contact",
+    "contact": "Get in touch",
     "market": "Services",
     "mainMenu": "Main menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "backToTop": "Back to top",
-    "home": "Home"
+    "home": "Home",
+    "skip": "Skip to content",
+    "search": "Search the site",
+    "placeholder": "Search projects, notes and services…",
+    "empty": "No matches. Try a project name or technology.",
+    "close": "Close",
+    "footerMenu": "Footer links"
   },
   "preferences": {
     "language": "Language",
@@ -34,23 +35,17 @@
     "switchToFinnish": "Suomi"
   },
   "hero": {
-    "eyebrow": "Portfolio",
-    "cta": "Explore my work",
-    "announcement": "Eternal Cry is back — Alpha TBA · Windows / Steam",
-    "announcementLink": "Learn more"
-  },
-  "impactMetrics": {
-    "ariaLabel": "Impact metrics",
-    "items": [
-      { "value": "4", "label": "Featured projects" },
-      { "value": "3+", "label": "Years building software" },
-      { "value": "10+", "label": "Technologies in active use" },
-      { "value": "2", "label": "Locales supported" }
-    ]
+    "eyebrow": "Web & game developer",
+    "description": "I build websites, web apps and indie games from Oulu, Finland.",
+    "cta": "View projects",
+    "services": "My services",
+    "play": "Play scene",
+    "pause": "Pause scene",
+    "landscape": "An adventurer at a campfire overlooking a lake at sunset."
   },
   "about": {
-    "title": "About",
-    "role": "Web designer & developer",
+    "title": "About me",
+    "role": "Developer, designer & musician",
     "tagline": "Energetic, social, self-taught, and attentive.",
     "facts": {
       "birthYear": {
@@ -61,24 +56,22 @@
         "label": "City",
         "value": "Oulu, Finland"
       },
-      "age": {
-        "label": "Age",
-        "value": "25"
-      },
       "degree": {
         "label": "Degree",
         "value": "Business graduate — Software developer"
       }
     },
     "paragraphs": [
-      "I am a 25-year-old from Oulu with a strong passion for programming. My social skills and ability to listen help me understand people's needs and turn them into working digital solutions.",
-      "I am a diligent builder who sees projects through to completion. I am self-taught and have worked with React, React Native, JavaScript, HTML, CSS, and Java — with React and React Native at the center of my focus.",
-      "In my free time I listen to music, play games, and create my own music. Below is one of my tracks on SoundCloud."
+      "I’m Tuukka, a software developer based in Oulu. I study information and communications technology at Oulu University of Applied Sciences.",
+      "I build websites and apps with React and TypeScript. I also develop Eternal Cry in Unity, where I design the levels, write the code and decide what’s hiding behind each door.",
+      "Outside of code I make music as TJXKPULSE. Here’s one of my tracks."
     ],
-    "soundcloudTitle": "SoundCloud — FIN DE SEMANA"
+    "soundcloudTitle": "SoundCloud — FIN DE SEMANA",
+    "resume": "Experience & education",
+    "loadPlayer": "Load SoundCloud player"
   },
   "skills": {
-    "title": "Skills",
+    "title": "Tools I use",
     "description": "My current programming and tool skills."
   },
   "resume": {
@@ -86,7 +79,7 @@
     "profile": "Profile",
     "education": "Education",
     "experience": "Experience",
-    "summary": "25 years old, originally from Kemijärvi, military service completed. Business graduate by education. Strengths include self-directed learning, diligence, and teamwork. Interested in game and website development.",
+    "summary": "My background spans business, software development and customer service. I’m interested in web and game development.",
     "educationItems": [
       {
         "title": "Business studies (vocational)",
@@ -148,18 +141,20 @@
     ]
   },
   "portfolio": {
-    "title": "Portfolio",
+    "title": "Selected projects",
     "description": "Choose a category or open a project page for details and images.",
     "filters": {
       "all": "All",
-      "projects": "Projects",
+      "projects": "Game dev",
       "react": "React"
     },
     "readMore": "Read more",
-    "viewCaseStudy": "View case study"
+    "viewCaseStudy": "View case study",
+    "next": "Next project",
+    "featured": "In development"
   },
   "notes": {
-    "title": "Notes",
+    "title": "Developer notes",
     "description": "Short write-ups on game design, web development, and lessons from active projects.",
     "readMore": "Read note",
     "viewAll": "All notes",
@@ -194,24 +189,25 @@
           "Both projects are intentionally early. I am validating feel and readability before investing in full content pipelines — the same discipline I apply to arcade loops in Neon Drift."
         ]
       }
-    }
+    },
+    "next": "Next note"
   },
   "contact": {
-    "title": "Contact",
-    "sectionDescription": "Send a message — I typically reply within a few business days.",
+    "title": "Let’s talk",
+    "sectionDescription": "Have a project in mind or a question about my work? I usually reply within a few business days.",
     "detailsTitle": "Contact details",
     "locationLabel": "Location",
     "socialHint": "You can also reach me on social media — links below.",
     "formTitle": "Contact form",
     "form": {
-      "intro": "Tell me about your project, collaboration idea, or question. All fields are required.",
+      "intro": "All fields are required.",
       "name": "Your name",
       "email": "Email",
       "subject": "Subject",
       "message": "Message",
       "submit": "Send message",
       "sending": "Sending…",
-      "privacy": "Your message is sent securely via email. No mailto links — spam protection is enabled.",
+      "privacy": "Your message goes directly to my inbox.",
       "successTitle": "Message sent",
       "successBody": "Thanks for reaching out. I will get back to you as soon as I can.",
       "sendAnother": "Send another message",
@@ -248,10 +244,9 @@
     "rights": "All rights reserved."
   },
   "homeMarket": {
-    "title": "Digital services",
-    "subtitle": "Premium hand-coded websites, SaaS applications, and templates for businesses that want more than an off-the-shelf theme.",
-    "ctaPrimary": "Explore services",
-    "ctaSecondary": "Get in touch"
+    "title": "Web development services",
+    "subtitle": "From a company’s first website to a working product prototype, I design and build for the people who will use it.",
+    "ctaPrimary": "Explore services"
   },
   "projectPage": {
     "back": "Back to portfolio",
@@ -288,7 +283,7 @@
         "title": "Neon Drift",
         "subtitle": "Browser survival arcade",
         "descriptionTitle": "About",
-        "description": "Neon Drift is a standalone browser survival shooter: dodge swarms from every direction, stack upgrades and synergies, and push for a spot on the global board. It started as a hidden portfolio experiment and now runs as its own app.",
+        "description": "Neon Drift is a browser survival shooter. Dodge swarms, combine upgrades and compete for a place on the global leaderboard.",
         "caseStudy": {
           "title": "Case study — Neon Drift",
           "role": "Solo developer — game design, Canvas 2D implementation, Next.js app shell, leaderboard integration",
@@ -311,23 +306,25 @@
             "value": "TypeScript · Canvas 2D · Next.js · Neon Postgres"
           }
         ],
-        "play": { "label": "Play", "value": "Open Neon Drift" }
+        "play": {
+          "label": "Play",
+          "value": "Open Neon Drift"
+        }
       },
       "eternal-cry": {
-        "title": "Eternal-Cry",
-        "subtitle": "Action platformer — early development",
-        "descriptionTitle": "Eternal-Cry — overview",
-        "description": "An action platformer with a rich story, combat, secrets, and enemies — built in GameMaker under TJAProjects. The project is back after a hiatus: partially restored and in early development again. I spend most of my available time on it. A dedicated website and alpha release are TBA; the game is planned for Windows and Steam. Source stays private — no public GitHub.",
+        "title": "Eternal Cry",
+        "subtitle": "Story-driven action platformer · Unity",
+        "descriptionTitle": "About",
+        "description": "I rebuilt Eternal Cry in Unity. It’s a story-driven action platformer with combat, hidden paths and secrets to discover in each level.",
         "caseStudy": {
-          "title": "Case study — Eternal-Cry",
-          "role": "Solo developer at TJAProjects — design, worldbuilding, level design, and GameMaker implementation",
-          "problem": "Eternal Cry went on hold when scope outpaced solo capacity. Returning meant rebuilding momentum without repeating the same trap: endless design work without a playable, restorable core.",
-          "approach": "I brought the project back by restoring what still worked, stabilizing a vertical slice in GameMaker, and scoping the next milestone around an early alpha rather than a full release. Progress is measured in playable rooms and systems, not feature lists. The repo stays private while the game moves forward.",
-          "outcome": "Eternal Cry is active again in early development — partially restored, with renewed art direction and a clearer path toward a Windows / Steam alpha. It remains my main side-project focus when time allows.",
+          "title": "Case study — Eternal Cry",
+          "role": "I’m the solo developer at TJAProjects. I design the world and levels and build the game in Unity.",
+          "problem": "The original project grew too large for one developer and I put it on hold. When I returned, I needed a way to make progress one playable room at a time.",
+          "approach": "I rebuilt the game in Unity, keeping the focus on how combat, exploration and the story fit together within each level.",
+          "outcome": "Eternal Cry has had a complete overhaul. Development continues in Unity for Windows, with Steam as the target platform.",
           "learnings": [
-            "Restoring a paused game beats restarting from zero if the vertical slice still proves the fantasy.",
-            "GameMaker keeps iteration fast for a solo narrative platformer — familiarity matters more than engine novelty.",
-            "Private development can stay sustainable when milestones are small, visible, and tied to playable proof."
+            "A single playable room helps me judge how a fight fits into the pace of a level.",
+            "Small milestones make it easier to pick up a solo project after a break."
           ]
         },
         "meta": [
@@ -337,7 +334,7 @@
           },
           {
             "label": "Engine",
-            "value": "GameMaker"
+            "value": "Unity"
           },
           {
             "label": "Studio",
@@ -348,24 +345,20 @@
             "value": "Windows · Steam"
           },
           {
-            "label": "Alpha",
-            "value": "TBA"
-          },
-          {
-            "label": "Website",
-            "value": "TBA"
-          },
-          {
             "label": "Status",
-            "value": "Early development"
+            "value": "In development"
+          },
+          {
+            "label": "Screenshots",
+            "value": "Earlier build"
           }
         ]
       },
       "nothing-pending": {
         "title": "Nothing Pending",
-        "subtitle": "Next.js — early development",
+        "subtitle": "Document review game",
         "descriptionTitle": "About",
-        "description": "A Next.js project inspired by Papers, Please. Players review documents and make judgment calls under pressure. Super early in development.",
+        "description": "Review documents and decide who gets through under time pressure. This early Next.js prototype draws inspiration from Papers, Please.",
         "caseStudy": {
           "title": "Case study — Nothing Pending",
           "role": "Solo developer — systems design, UI flow, Next.js prototype",
@@ -395,9 +388,9 @@
       },
       "the-archive-incident": {
         "title": "The Archive Incident",
-        "subtitle": "Next.js + PixiJS — early development",
+        "subtitle": "Narrative puzzle game",
         "descriptionTitle": "About",
-        "description": "A semi-hard puzzle experience built with Next.js and PixiJS. Players piece together clues inside a digital archive. Early in development.",
+        "description": "Follow clues through a digital archive in this narrative puzzle game. I’m developing the prototype with Next.js, TypeScript and PixiJS.",
         "caseStudy": {
           "title": "Case study — The Archive Incident",
           "role": "Solo developer — puzzle design, PixiJS scene layers, Next.js app integration",
@@ -429,55 +422,76 @@
   },
   "market": {
     "meta": {
-      "title": "Services — Tuukka Pitkänen",
-      "description": "Premium digital services: brand websites, SaaS applications, and code templates."
+      "title": "Website design & web development in Oulu",
+      "description": "Custom websites, SaaS prototypes and reusable React components by Tuukka Pitkänen in Oulu, Finland. Compare services and request a project estimate."
     },
     "hero": {
-      "eyebrow": "Premium digital services",
-      "title": "Hand-coded ",
-      "titleAccent": "digital luxury.",
-      "description": "Ordinary websites are a thing of the past. I build modern, lightning-fast, and memorable experiences for businesses that demand the best.",
+      "eyebrow": "Services · Oulu, Finland",
+      "title": "Websites &",
+      "accent": "web apps",
+      "description": "I design and build custom websites, React applications and reusable components for businesses and small teams.",
       "ctaPrimary": "Start a project",
       "ctaSecondary": "Browse services"
     },
+    "island": {
+      "label": "Interactive 3D island with a cabin and waterfall",
+      "hint": "Drag to rotate",
+      "left": "Rotate left",
+      "right": "Rotate right"
+    },
     "services": {
-      "title": "Specializations",
+      "title": "What I offer",
       "brand": {
-        "title": "Brand websites",
-        "description": "Fully custom-coded websites that communicate your company's value. No off-the-shelf themes — just pure performance (Next.js).",
+        "title": "Custom websites",
+        "description": "A new site or a redesign that helps customers understand your business and reach you.",
         "features": [
-          "Pixel-perfect design",
-          "Lightning-fast load times",
-          "Full SEO optimization"
-        ],
-        "cta": "Learn more"
+          "Page structure and visual design",
+          "Responsive Next.js development",
+          "Contact forms and search metadata"
+        ]
       },
       "saas": {
-        "badge": "Most popular",
-        "title": "SaaS & Web App",
-        "description": "More complex web applications, interfaces, and service MVPs. Integrated with databases and authentication.",
+        "title": "Web apps & SaaS",
+        "description": "A working prototype or a new feature for an existing product. We start with the task your users need to complete.",
         "features": [
-          "User management (Auth)",
-          "Database architecture",
-          "Scalable codebase"
-        ],
-        "cta": "Start planning"
+          "User flows and interface design",
+          "React and TypeScript implementation",
+          "Sign-in, database and API integrations"
+        ]
       },
       "templates": {
-        "title": "Code templates",
-        "description": "A fast and cost-effective solution. License my ready-made, high-quality templates and components.",
+        "title": "Templates & components",
+        "description": "A reusable starting point for a site or a set of interface components tailored to your team’s codebase.",
         "features": [
-          "Instant delivery",
-          "Easy customization",
-          "High quality"
-        ],
-        "cta": "View catalog"
-      }
+          "Reusable page layouts",
+          "Accessible React components",
+          "Setup notes and usage examples"
+        ]
+      },
+      "cta": "Discuss this service"
     },
-    "cta": {
-      "title": "Ready to get started?",
-      "description": "Tell me about your vision. Let's design a solution together that stands out and delivers results.",
-      "button": "Get in touch"
-    }
+    "faq": {
+      "title": "Common questions",
+      "items": [
+        {
+          "q": "How much does a project cost?",
+          "a": "The scope, number of pages, custom features and integrations all affect pricing. Send a short brief and I’ll ask about any missing details before estimating the work."
+        },
+        {
+          "q": "What should I include in my brief?",
+          "a": "Describe your audience, what you want visitors to do and any features you need. A link to your existing site, your ideal timing and a budget range are helpful if you have them."
+        },
+        {
+          "q": "Can you work on an existing site?",
+          "a": "Yes. Share the public site URL and the changes you have in mind. I’ll review the current setup and suggest a practical first step."
+        },
+        {
+          "q": "Do you work in Finnish and English?",
+          "a": "Yes. You can contact me in either language. I’m based in Oulu, Finland and can work remotely."
+        }
+      ]
+    },
+    "contact": "Tell me about your project",
+    "subject": "Project inquiry"
   }
 }

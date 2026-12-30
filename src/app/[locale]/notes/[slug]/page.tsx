@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Link } from "@/i18n/navigation";
@@ -9,7 +9,7 @@ import { getMessagesForLocale } from "@/i18n/messages";
 import type { Locale } from "@/i18n/routing";
 import { formatNoteDate, getAllNoteSlugs, getNotesFromMessages } from "@/lib/notes";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { buildArticleJsonLd } from "@/lib/seo/jsonld";
+import { breadcrumbs, buildArticleJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 type PageProps = {
@@ -26,17 +26,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const messages = getMessagesForLocale(locale as Locale);
-  const note = getNotesFromMessages(messages).find((n) => n.slug === slug);
+  const notes = getNotesFromMessages(messages);
+  const note = notes.find((n) => n.slug === slug);
   const t = await getTranslations({ locale, namespace: "notes" });
 
   if (!note) return { title: t("notFound") };
 
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     locale,
     path: `/notes/${slug}`,
     title: note.title,
     description: note.excerpt,
   });
+  return { ...metadata, openGraph: { ...metadata.openGraph, type: "article", publishedTime: note.publishedAt } };
 }
 
 export default async function NotePage({ params }: PageProps) {
@@ -44,52 +46,32 @@ export default async function NotePage({ params }: PageProps) {
   setRequestLocale(locale);
 
   const messages = getMessagesForLocale(locale as Locale);
-  const note = getNotesFromMessages(messages).find((n) => n.slug === slug);
+  const notes = getNotesFromMessages(messages);
+  const note = notes.find((n) => n.slug === slug);
   const t = await getTranslations("notes");
 
   if (!note) notFound();
 
+  const next = notes[(notes.indexOf(note) + 1) % notes.length];
+  const trail = breadcrumbs(locale as Locale, [
+    { name: t("title"), path: "/notes" },
+    { name: note.title, path: `/notes/${slug}` },
+  ]);
   return (
     <>
-      <JsonLd data={buildArticleJsonLd(locale as Locale, note)} />
-      <main className="section-padding mx-auto max-w-3xl">
-        <Link
-          href="/notes"
-          className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-hover"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-          {t("back")}
-        </Link>
-
+      <JsonLd data={[buildArticleJsonLd(locale as Locale, note), trail]} />
+      <main className="wrap subpage reading">
+        <Link href="/notes" className="text-link"><ArrowLeft size={17} /> {t("back")}</Link>
         <article>
-          <div className="flex flex-wrap items-center gap-2 text-sm text-secondary">
-            <Calendar className="h-4 w-4" aria-hidden />
-            <time dateTime={note.publishedAt}>{formatNoteDate(note.publishedAt, locale)}</time>
-          </div>
-
-          <h1 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            {note.title}
-          </h1>
-
-          <div className="mt-4 flex flex-wrap gap-2">
-            {note.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full bg-surface-muted px-3 py-1 text-xs font-medium text-secondary"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          <div className="section-card mt-8 space-y-5 p-6 sm:p-8">
-            {note.body.map((paragraph) => (
-              <p key={paragraph} className="text-sm leading-relaxed text-secondary sm:text-base">
-                {paragraph}
-              </p>
-            ))}
-          </div>
+          <h1>{note.title}</h1>
+          <time className="metadata" dateTime={note.publishedAt}>{formatNoteDate(note.publishedAt, locale)}</time>
+          <ul className="tags">{note.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+          {note.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </article>
+        <Link className="line-link next-project" href={`/notes/${next.slug}`}>
+          <div><small>{t("readMore")}</small><h2>{next.title}</h2></div>
+          <ArrowRight />
+        </Link>
       </main>
       <SiteFooter />
     </>

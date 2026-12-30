@@ -1,7 +1,7 @@
 export const themeInitScript = `
 (function () {
   try {
-    var theme = localStorage.getItem('theme') || 'system';
+    var theme = localStorage.getItem('theme') || 'dark';
     var resolved =
       theme === 'system'
         ? window.matchMedia('(prefers-color-scheme: dark)').matches

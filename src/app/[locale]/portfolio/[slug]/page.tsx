@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { ProjectCaseStudyAnimated } from "@/components/portfolio/ProjectCaseStudyAnimated";
+import { ProjectCaseStudy } from "@/components/portfolio/ProjectCaseStudy";
 import { ProjectGallery } from "@/components/portfolio/ProjectGallery";
-import { ProjectPageMotion } from "@/components/portfolio/ProjectPageMotion";
+import { Link } from "@/i18n/navigation";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { routing } from "@/i18n/routing";
 import { getMessagesForLocale } from "@/i18n/messages";
 import type { Locale } from "@/i18n/routing";
 import { getAllProjectSlugs, getProjectsFromMessages } from "@/lib/projects";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { buildCreativeWorkJsonLd } from "@/lib/seo/jsonld";
+import { breadcrumbs, buildCreativeWorkJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 type PageProps = {
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildPageMetadata({
     locale,
     path: `/portfolio/${slug}`,
-    title: project.title,
+    title: `${project.title} — ${project.subtitle}`,
     description: project.description,
     images: [project.coverImage],
   });
@@ -53,38 +54,46 @@ export default async function ProjectPage({ params }: PageProps) {
   if (!project) notFound();
 
   const t = await getTranslations("projectPage");
-  const tCaseStudy = await getTranslations("projectPage.caseStudy");
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const images = [project.coverImage, ...project.images.filter((url) => url !== project.coverImage)];
+  const trail = breadcrumbs(locale as Locale, [
+    { name: messages.nav.portfolio, path: "/#portfolio" },
+    { name: project.title, path: `/portfolio/${slug}` },
+  ]);
 
   return (
     <>
-      <JsonLd data={buildCreativeWorkJsonLd(locale as Locale, project)} />
-      <main className="section-padding mx-auto max-w-6xl">
-        <ProjectPageMotion
-          backLabel={t("back")}
-          detailsLabel={t("details")}
-          descriptionLabel={t("description")}
-          subtitle={project.subtitle}
-          title={project.title}
-          description={project.description}
-          descriptionTitle={project.descriptionTitle}
-          meta={project.meta}
-          thumbnails={project.images.slice(0, 4)}
-        >
-          <ProjectGallery images={project.images} title={project.title} />
-        </ProjectPageMotion>
-
-        {project.caseStudy ? (
-          <ProjectCaseStudyAnimated
-            caseStudy={project.caseStudy}
-            labels={{
-              role: tCaseStudy("role"),
-              problem: tCaseStudy("problem"),
-              approach: tCaseStudy("approach"),
-              outcome: tCaseStudy("outcome"),
-              learnings: tCaseStudy("learnings"),
-            }}
-          />
-        ) : null}
+      <JsonLd data={[buildCreativeWorkJsonLd(locale as Locale, project), trail]} />
+      <main className="wrap subpage">
+        <Link className="text-link" href="/#portfolio"><ArrowLeft size={17} /> {t("back")}</Link>
+        <h1>{project.title}</h1>
+        <p className="lede">{project.subtitle}</p>
+        <div className="showcase">
+          <ProjectGallery images={images} title={project.title} />
+          <div>
+            <h2>{project.descriptionTitle || t("description")}</h2>
+            <p className="copy">{project.description}</p>
+            <dl aria-label={t("details")}>
+              {project.meta.map(({ label, value, href }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>
+                    {href ? (
+                      <a className="text-link" target="_blank" rel="noopener noreferrer" href={href}>
+                        {value} <ArrowUpRight size={17} />
+                      </a>
+                    ) : value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+        {project.caseStudy && <ProjectCaseStudy caseStudy={project.caseStudy} />}
+        <Link className="line-link next-project" href={`/portfolio/${next.slug}`}>
+          <div><small>{messages.portfolio.next}</small><h3>{next.title}</h3></div>
+          <ArrowRight />
+        </Link>
       </main>
       <SiteFooter />
     </>

@@ -7,26 +7,17 @@ import { useTranslations } from "next-intl";
 export function ThemeToggle() {
   const t = useTranslations("preferences");
   const { resolvedTheme, setTheme } = useTheme();
-  if (!resolvedTheme) {
-    return (
-      <div
-        className="h-9 w-9 rounded-lg border border-border bg-surface-muted"
-        aria-hidden
-      />
-    );
-  }
-
-  const isDark = resolvedTheme === "dark";
-
+  const isDark = resolvedTheme !== "light";
+  const label = t(isDark ? "themeLight" : "themeDark");
   return (
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-secondary transition hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      aria-label={isDark ? t("themeLight") : t("themeDark")}
-      title={isDark ? t("themeLight") : t("themeDark")}
+      className="icon-btn theme-toggle"
+      aria-label={label}
+      title={label}
     >
-      {isDark ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
+      {isDark ? <Sun size={19} aria-hidden /> : <Moon size={18} aria-hidden />}
     </button>
   );
 }

@@ -3,7 +3,6 @@
 import { CheckCircle2, Loader2, Mail, MessageSquare, Send, User } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useInView } from "@/hooks/useInView";
 import { containsScriptPattern } from "@/lib/contact/shared";
 import { useContactSession } from "./useContactSession";
@@ -183,10 +182,10 @@ function ContactFields({ active }: { active: boolean }) {
   }
 
   const inputClass =
-    "peer w-full rounded-xl border border-border bg-background/80 px-4 pb-2.5 pt-6 text-sm text-foreground outline-none transition placeholder:text-transparent focus:border-primary focus:ring-2 focus:ring-primary/20";
+    "peer w-full rounded-xl border border-border bg-background/80 pl-4 pr-11 pb-2.5 pt-6 text-base text-foreground outline-none transition placeholder:text-transparent focus:border-primary focus:ring-2 focus:ring-primary/20";
 
   const labelClass =
-    "pointer-events-none absolute left-4 top-4 z-10 origin-[0] -translate-y-3 scale-75 text-xs font-medium text-secondary transition-all peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-3 peer-focus:scale-75 peer-focus:text-primary";
+    "pointer-events-none absolute left-4 top-4 z-10 origin-[0] -translate-y-3 scale-75 text-sm font-medium text-secondary transition-all peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-3 peer-focus:scale-75 peer-focus:text-primary";
 
   return (
     <form onSubmit={onSubmit} className="space-y-5">
@@ -317,10 +316,10 @@ function ContactFields({ active }: { active: boolean }) {
         </p>
       )}
 
-      <MagneticButton
+      <button
         type="submit"
         disabled={!ready || status === "submitting"}
-        className="group flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-primary/25 transition hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-70"
+        className="button filled w-full disabled:cursor-not-allowed disabled:opacity-70"
       >
         {status === "submitting" ? (
           <>
@@ -333,7 +332,7 @@ function ContactFields({ active }: { active: boolean }) {
             {t("submit")}
           </>
         )}
-      </MagneticButton>
+      </button>
 
       <p className="text-center text-[11px] leading-relaxed text-secondary/80">{t("privacy")}</p>
     </form>

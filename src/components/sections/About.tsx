@@ -1,47 +1,29 @@
 import { getTranslations } from "next-intl/server";
 import { SoundCloudEmbed } from "@/components/about/SoundCloudEmbed";
-import { GsapReveal } from "@/components/ui/GsapReveal";
-import { GsapSectionHeading } from "@/components/ui/GsapSectionHeading";
+import { skills } from "@/content/skills";
+import { Resume } from "./Resume";
 
 export async function About() {
   const t = await getTranslations("about");
+  const tools = await getTranslations("skills");
   const paragraphs = t.raw("paragraphs") as string[];
-  const factKeys = ["birthYear", "city", "age", "degree"] as const;
 
   return (
-    <section id="about" className="section-padding scroll-mt-20">
-      <div className="mx-auto max-w-6xl">
-        <GsapSectionHeading title={t("title")} />
-        <GsapReveal>
-          <div className="section-card p-8 sm:p-12">
-            <h3 className="font-display text-2xl font-semibold text-foreground">{t("role")}</h3>
-            <p className="mt-2 text-secondary italic">{t("tagline")}</p>
-            <dl className="mt-6 grid gap-3 sm:grid-cols-2">
-              {factKeys.map((key) => (
-                <div
-                  key={key}
-                  className="rounded-lg border border-border bg-surface-muted/60 px-4 py-3"
-                >
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-secondary">
-                    {t(`facts.${key}.label`)}
-                  </dt>
-                  <dd className="mt-1 text-sm font-medium text-foreground">
-                    {t(`facts.${key}.value`)}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-secondary sm:text-base">
-              {paragraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-        </GsapReveal>
-        <div className="mt-8">
+    <section id="about" className="wrap block-section">
+      <div className="split">
+        <div>
+          <h2>{t("title")}</h2>
+          {paragraphs.map((text) => <p className="copy" key={text}>{text}</p>)}
+        </div>
+        <div id="skills">
+          <h3>{tools("title")}</h3>
+          <ul className="tags">
+            {skills.map((name) => <li key={name}>{name}</li>)}
+          </ul>
           <SoundCloudEmbed />
         </div>
       </div>
+      <Resume />
     </section>
   );
 }

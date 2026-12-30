@@ -1,0 +1,62 @@
+.studio {
+  padding-top: var(--head);
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+  background: radial-gradient(ellipse 42% 73% at 73% 52%, color-mix(in srgb, var(--accent) 15%, transparent), transparent);
+}
+.studio .wrap { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; padding-block: 48px 66px; }
+.pitch h1 { font-size: clamp(4.5rem, 7.3vw, 7rem); line-height: .96; letter-spacing: -.055em; margin: 24px 0; }
+:lang(fi) .pitch h1 { font-size: clamp(3.75rem, 6.4vw, 6rem); }
+.pitch h1 span { display: block; color: var(--accent); }
+.pitch .lede { max-width: 44ch; }
+.island { width: 100%; position: relative; padding-bottom: 35px; }
+.model { position: relative; width: 100%; aspect-ratio: 1.2; }
+.model canvas, .model img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.model canvas { touch-action: pan-y; cursor: grab; }
+.model canvas:active { cursor: grabbing; }
+.island figcaption {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 7px; color: var(--sub);
+  font-size: .81rem; white-space: nowrap;
+}
+.island button { border: 1px solid var(--rule); background: var(--panel); }
+.offers.block-section { padding-top: 68px; padding-bottom: 0; }
+.offers h2 { margin-bottom: 36px; }
+.offers article {
+  display: grid; grid-template-columns: auto 1fr 1fr auto; gap: clamp(18px, 2.45vw, 40px);
+  border-top: 1px solid var(--rule); padding-block: 42px; align-items: start;
+}
+.offers article:last-child { border-bottom: 1px solid var(--rule); }
+.offers article > svg { margin-top: 3px; }
+.offers svg, .faq svg { color: var(--accent); flex: none; }
+.offers li { display: flex; align-items: start; gap: 11px; font-size: .94rem; }
+.offers li + li { margin-top: 7px; }
+.offers li svg { margin-top: 4px; }
+.offers p, .faq p { color: var(--sub); margin-top: 13px; font-size: .98rem; line-height: 1.7; }
+.faq summary { list-style: none; font-weight: 600; display: flex; gap: 25px; justify-content: space-between; align-items: center; padding-block: 22px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq details:first-child { border-top: 1px solid var(--rule); }
+.faq details[open] svg { transform: rotate(45deg); }
+.faq p { margin: 0 0 24px; }
+
+@media (max-width: 1050px) {
+  .offers article { grid-template-columns: auto 1fr 1fr; }
+  .offers .text-link { grid-column: 2; }
+  .pitch .button { padding-inline: 12px; font-size: .875rem; gap: 8px; }
+}
+@media (max-width: 850px) {
+  .studio .wrap { grid-template-columns: 1fr; gap: 12px; padding-bottom: 36px; }
+  .studio { background: radial-gradient(ellipse 70% 40% at 50% 73%, color-mix(in srgb, var(--accent) 15%, transparent), transparent); }
+  .island { max-width: 520px; margin-inline: auto; }
+  .pitch h1 { font-size: clamp(3.25rem, 13.8vw, 5rem); margin-block: 18px; }
+  :lang(fi) .pitch h1 { font-size: clamp(2.65rem, 11.6vw, 4.5rem); }
+  .pitch .lede { margin-block: 16px 24px; }
+}
+@media (max-width: 700px) {
+  .offers article { grid-template-columns: auto 1fr; padding-block: 30px; gap: 18px 13px; }
+  .offers article > svg { width: 21px; margin: 0; }
+  .offers ul { grid-column: 2; }
+  .offers h2 { margin-bottom: 24px; }
+  .offers.block-section { padding-top: 44px; }
+}

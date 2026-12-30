@@ -1,27 +1,21 @@
 import { getTranslations } from "next-intl/server";
-import { SocialLinks } from "@/components/ui/SocialLinks";
-import { socialLinks } from "@/content/social-links";
+import { Link } from "@/i18n/navigation";
+import { Brand } from "./Brand";
 
 export async function SiteFooter() {
-  const t = await getTranslations("footer");
-  const year = new Date().getFullYear();
-
+  const nav = await getTranslations("nav");
   return (
-    <footer className="border-t border-border bg-surface">
-      <div className="section-padding mx-auto flex max-w-6xl flex-col items-center gap-6 text-center">
-        <SocialLinks links={socialLinks} />
-        <p className="text-sm text-secondary">
-          &copy; {year}{" "}
-          <a
-            href="https://github.com/Tuukkaleksi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-foreground hover:text-primary"
-          >
-            {t("handle")}
-          </a>
-          . {t("rights")}
-        </p>
+    <footer className="site-foot">
+      <div className="wrap">
+        <Brand />
+        <nav aria-label={nav("footerMenu")}>
+          <Link href="/#portfolio">{nav("portfolio")}</Link>
+          <Link href="/market">{nav("market")}</Link>
+          <Link href="/#resume">{nav("resume")}</Link>
+          <Link href="/notes">{nav("notes")}</Link>
+          <Link href="/#contact">{nav("contact")}</Link>
+        </nav>
+        <small>© {new Date().getFullYear()} Tuukka Pitkänen</small>
       </div>
     </footer>
   );

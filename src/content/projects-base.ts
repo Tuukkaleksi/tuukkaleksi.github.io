@@ -10,16 +10,9 @@ export type ProjectBase = {
 
 export const projectBases: ProjectBase[] = [
   {
-    slug: "neon-drift",
-    playUrl: process.env.NEXT_PUBLIC_NEON_DRIFT_URL?.trim(),
-    category: "projects",
-    coverImage: "/images/portfolio/neon-drift-cover.svg",
-    images: ["/images/portfolio/neon-drift-cover.svg"],
-  },
-  {
     slug: "eternal-cry",
     category: "projects",
-    coverImage: "/images/portfolio/eternal-cry/eternalcry0.png",
+    coverImage: "/images/portfolio/eternal-cry/eternalcry1.png",
     images: [
       "/images/portfolio/eternal-cry/eternalcry0.png",
       "/images/portfolio/eternal-cry/eternalcry1.png",
@@ -30,9 +23,16 @@ export const projectBases: ProjectBase[] = [
     ],
   },
   {
+    slug: "neon-drift",
+    playUrl: process.env.NEXT_PUBLIC_NEON_DRIFT_URL?.trim(),
+    category: "projects",
+    coverImage: "/images/portfolio/neon-drift.webp",
+    images: ["/images/portfolio/neon-drift.webp"],
+  },
+  {
     slug: "nothing-pending",
     category: "react",
-    coverImage: "/images/portfolio/nothing-pending/nothing-pending-0.png",
+    coverImage: "/images/portfolio/nothing-pending/nothing-pending-1.png",
     images: [
       "/images/portfolio/nothing-pending/nothing-pending-0.png",
       "/images/portfolio/nothing-pending/nothing-pending-1.png",

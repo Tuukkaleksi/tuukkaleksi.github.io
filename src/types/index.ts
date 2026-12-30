@@ -31,25 +31,12 @@ export type NoteMeta = {
   tags: string[];
 };
 
-export type ImpactMetric = {
-  value: string;
-  label: string;
-};
-
-export type Skill = { name: string; level: number };
-
 export type ResumeEntry = {
   title: string;
   period?: string;
   organization?: string;
   details?: string[];
   description?: string;
-};
-
-export type NavItem = {
-  id: string;
-  label: string;
-  href: string;
 };
 
 export type SocialLink = {

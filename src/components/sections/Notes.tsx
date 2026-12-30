@@ -1,70 +1,40 @@
-import { ArrowRight, Calendar } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { GsapReveal } from "@/components/ui/GsapReveal";
-import { GsapSectionHeading } from "@/components/ui/GsapSectionHeading";
 import { Link } from "@/i18n/navigation";
 import { formatNoteDate, getNotesFromMessages } from "@/lib/notes";
 import { getMessagesForLocale } from "@/i18n/messages";
 import type { Locale } from "@/i18n/routing";
 
-const HOME_PREVIEW_COUNT = 3;
+export function NoteList({ locale, limit }: { locale: Locale; limit?: number }) {
+  const notes = getNotesFromMessages(getMessagesForLocale(locale)).slice(0, limit);
+  const Heading = limit ? "h3" : "h2";
+  return (
+    <ul className="note-list">
+      {notes.map((note) => (
+        <li key={note.slug}>
+          <Link className="line-link" href={`/notes/${note.slug}`}>
+            <time dateTime={note.publishedAt}>{formatNoteDate(note.publishedAt, locale)}</time>
+            <div>
+              <Heading>{note.title}</Heading>
+              <p>{note.excerpt}</p>
+            </div>
+            <ArrowUpRight aria-hidden />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export async function Notes({ locale }: { locale: Locale }) {
   const t = await getTranslations("notes");
-  const notes = getNotesFromMessages(getMessagesForLocale(locale));
-  const preview = notes.slice(0, HOME_PREVIEW_COUNT);
-
   return (
-    <section id="notes" className="section-padding scroll-mt-20">
-      <div className="mx-auto max-w-6xl">
-        <GsapSectionHeading title={t("title")} description={t("description")} />
-
-        <GsapReveal>
-          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {preview.map((note) => (
-              <li key={note.slug}>
-                <article className="section-card flex h-full flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-md">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-secondary">
-                    <Calendar className="h-3.5 w-3.5" aria-hidden />
-                    <time dateTime={note.publishedAt}>{formatNoteDate(note.publishedAt, locale)}</time>
-                  </div>
-                  <h3 className="mt-3 font-display text-lg font-semibold text-foreground">
-                    {note.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-secondary">{note.excerpt}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {note.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-surface-muted px-2.5 py-0.5 text-xs font-medium text-secondary"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <Link
-                    href={`/notes/${note.slug}`}
-                    className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-hover"
-                  >
-                    {t("readMore")}
-                    <ArrowRight className="h-4 w-4" aria-hidden />
-                  </Link>
-                </article>
-              </li>
-            ))}
-          </ul>
-        </GsapReveal>
-
-        <GsapReveal className="mt-10 text-center" delay={0.08}>
-          <Link
-            href="/notes"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-primary hover:text-primary"
-          >
-            {t("viewAll")}
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-        </GsapReveal>
+    <section id="notes" className="wrap block-section">
+      <div className="section-head">
+        <h2>{t("title")}</h2>
+        <Link href="/notes" className="text-link">{t("viewAll")} <ArrowRight size={18} /></Link>
       </div>
+      <NoteList locale={locale} limit={3} />
     </section>
   );
 }

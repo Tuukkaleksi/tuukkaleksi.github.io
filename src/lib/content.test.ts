@@ -6,13 +6,41 @@ import { getMessagesForLocale } from "@/i18n/messages";
 import { routing } from "@/i18n/routing";
 import { getAllNoteSlugs, getNotesFromMessages } from "./notes";
 import { getAllProjectSlugs, getProjectsFromMessages } from "./projects";
-import { buildPageMetadata } from "./seo/metadata";
+import { getSearchItems, serviceKeys } from "./search";
+import { buildMarketJsonLd } from "./seo/jsonld";
+import { buildPageMetadata, localeUrl, socialImage } from "./seo/metadata";
 import { siteConfig } from "./site";
 
 describe.each(routing.locales)("portfolio content (%s)", (locale) => {
   const messages = getMessagesForLocale(locale);
   const projects = getProjectsFromMessages(messages);
   const notes = getNotesFromMessages(messages);
+
+  it("indexes all local projects, articles and service sections once", () => {
+    const results = getSearchItems(locale);
+    const links = results.map((item) => item.href);
+    expect(new Set(links).size).toBe(links.length);
+    for (const [prefix, items] of [["portfolio", projects], ["notes", notes]] as const) {
+      for (const { slug, title } of items) {
+        expect(results).toContainEqual(expect.objectContaining({ title, href: `/${prefix}/${slug}` }));
+      }
+    }
+    const [, services] = buildMarketJsonLd(locale);
+    for (const key of serviceKeys) {
+      const { title, description } = messages.market.services[key];
+      const href = `/market#${key}`;
+      expect(results).toContainEqual(expect.objectContaining({ title, href }));
+      expect(services.itemListElement).toContainEqual(expect.objectContaining({
+        item: expect.objectContaining({ name: title, description, url: localeUrl(locale, href) }),
+      }));
+    }
+  });
+
+  it("ships localized share images and a static alternative to both scenes", () => {
+    for (const asset of [socialImage(locale), "/images/island.webp", "/images/twilight.webp"]) {
+      expect(existsSync(join("public", asset)), asset).toBe(true);
+    }
+  });
 
   it("has translated detail pages and gallery assets for all published routes", () => {
     expect(notes.map((n) => n.slug).sort()).toEqual(getAllNoteSlugs().sort());

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/lib/site";
 
-const DEFAULT_OG_IMAGE = "/images/og-default.png";
+export function socialImage(locale: string) {
+  return `/images/social-${locale}.jpg`;
+}
 
 export function localeUrl(locale: string, path = "") {
   const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
@@ -22,7 +24,7 @@ export function buildPageMetadata({
   path,
   title,
   description,
-  images = [DEFAULT_OG_IMAGE],
+  images = [socialImage(locale)],
 }: {
   locale: string;
   path: string;
@@ -31,7 +33,7 @@ export function buildPageMetadata({
   images?: string[];
 }): Metadata {
   const canonical = localeUrl(locale, path);
-  const ogImages = images.map((url) => ({ url: absoluteUrl(url) }));
+  const ogImages = images.map((url) => ({ url: absoluteUrl(url), alt: title }));
 
   return {
     title,

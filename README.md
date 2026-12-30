@@ -46,7 +46,7 @@ A bilingual portfolio built with Next.js — one polished surface for background
 | Framework | Next.js 16 (App Router) |
 | Language | TypeScript |
 | UI | React 19, Tailwind CSS 4, Lucide |
-| Motion | GSAP, Lenis, Motion and Three.js |
+| Motion | Three.js, CSS and native scrolling |
 | i18n | next-intl (Finnish default, English) |
 | Email | Resend for the contact form |
 | Tooling | ESLint, Turbopack, Vitest |
@@ -116,7 +116,18 @@ Copy [`.env.example`](./.env.example) to `.env.local`. Never commit secrets.
 
 The static homepage requests a fresh token from `GET /api/contact` when the form approaches the viewport. Keep this endpoint uncached. Configure both Turnstile keys to enable verification. Rate limits apply per server process and reset when it restarts.
 
-The hero loads Three.js only on demand. It skips WebGL rendering for reduced motion and pauses when the hero leaves the viewport.
+## Motion and accessibility
+
+The home landscape loads its Three.js effects on demand and skips them for reduced motion. The services island starts paused for reduced motion and can still be rotated with the arrow buttons. Both scenes pause offscreen and in hidden tabs. Browsers without WebGL2 see static artwork.
+
+## Search and launch
+
+Finnish lives at `/` and English at `/en`. The URLs are stable across browser languages. Each project, note and service has a direct link. The header search opens with Ctrl or Cmd + K.
+
+1. Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin before building. Redirect alternate domains to this origin at the host.
+2. To verify ownership with HTML meta tags, set `GOOGLE_SITE_VERIFICATION` or `BING_SITE_VERIFICATION` to the content value of the corresponding verification tag. Rebuild and deploy. Skip this step if the property is already verified.
+3. Check `/robots.txt` and `/sitemap.xml` on the deployed domain. Submit the sitemap in [Google Search Console](https://search.google.com/search-console/) and [Bing Webmaster Tools](https://www.bing.com/webmasters/). Inspect the home and services URLs in both languages.
+4. Link to the portfolio from public profiles and project pages. Review search queries and indexing reports after the site has been crawled.
 
 ---
 
@@ -141,7 +152,7 @@ GitHub Pages does not run this stack without a static export; Vercel is the reco
 | Project titles, descriptions, meta labels | `messages/en.json`, `messages/fi.json` → `projects.items` |
 | Skills | `src/content/skills.ts` |
 | Social links | `src/content/social-links.ts` |
-| Site name, default URL, roles | `src/lib/site.ts` + `messages/*/site` |
+| Site name and default URL | `src/lib/site.ts` + `messages/*/site` |
 | Images | `public/images/` |
 
 Run `npm run build` after content changes before deploying.

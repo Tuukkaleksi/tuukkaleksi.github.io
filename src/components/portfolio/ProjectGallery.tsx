@@ -1,185 +1,87 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { useCallback, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { gentleSpring, motionTransition, scaleTap, slideHorizontal } from "@/lib/motion";
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 
-type ProjectGalleryProps = {
-  images: string[];
-  title: string;
-};
+type ProjectGalleryProps = { images: string[]; title: string };
 
 export function ProjectGallery({ images, title }: ProjectGalleryProps) {
   const t = useTranslations("gallery");
   const [index, setIndex] = useState(0);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [direction, setDirection] = useState<1 | -1>(1);
-  const reducedMotion = useReducedMotion();
-  const tapProps = scaleTap(reducedMotion);
+  const start = useRef(0);
 
-  const go = useCallback(
-    (delta: number) => {
-      setDirection(delta > 0 ? 1 : -1);
-      setIndex((i) => (i + delta + images.length) % images.length);
-    },
-    [images.length],
+  function go(delta: number) {
+    setIndex((i) => (i + delta + images.length) % images.length);
+  }
+
+  const controls = images.length > 1 && (
+    <>
+      <button type="button" className="scene-btn prev" aria-label={t("previous")} onClick={() => go(-1)}>
+        <ChevronLeft size={20} />
+      </button>
+      <button type="button" className="scene-btn next" aria-label={t("next")} onClick={() => go(1)}>
+        <ChevronRight size={20} />
+      </button>
+    </>
   );
-
-  const goTo = useCallback(
-    (i: number) => {
-      setDirection(i > index ? 1 : -1);
-      setIndex(i);
-    },
-    [index],
-  );
-
-  const slideVariants = slideHorizontal(direction, reducedMotion);
 
   return (
-    <>
-      <motion.div
-        className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-surface-muted"
-        whileHover={reducedMotion ? undefined : { scale: 1.005 }}
-        transition={gentleSpring}
-      >
-        <button
-          type="button"
-          className="absolute inset-0 z-10 cursor-zoom-in"
-          onClick={() => {
-            setLightboxOpen(true);
-            dialog.current?.showModal();
-          }}
-          aria-haspopup="dialog"
+    <div
+      className="gallery"
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") go(-1);
+        if (event.key === "ArrowRight") go(1);
+      }}
+      onTouchStart={(event) => { start.current = event.touches[0].clientX; }}
+      onTouchEnd={(event) => {
+        const distance = start.current - event.changedTouches[0].clientX;
+        if (Math.abs(distance) > 60) go(Math.sign(distance));
+      }}
+    >
+      <div className="slide">
+        <button type="button" aria-haspopup="dialog" className="zoom"
           aria-label={t("openImage", { title })}
-        />
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={index}
-            className="absolute inset-0"
-            variants={slideVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={motionTransition(reducedMotion, { duration: 0.35, ease: "easeInOut" })}
-          >
-            <Image
-              src={images[index]}
-              alt={t("imageAlt", { title, index: index + 1 })}
-              fill
-              className="object-contain p-2"
-              sizes="(max-width: 1024px) 100vw, 66vw"
-              loading="eager"
-              fetchPriority="high"
-            />
-          </motion.div>
-        </AnimatePresence>
-        {images.length > 1 ? (
-          <>
-            <motion.button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                go(-1);
-              }}
-              className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-surface/90 text-foreground shadow hover:bg-primary hover:text-white"
-              aria-label={t("previous")}
-              {...tapProps}
-              whileHover={reducedMotion ? undefined : { scale: 1.08 }}
-              whileTap={reducedMotion ? undefined : { scale: 0.92 }}
-            >
-              <motion.span whileHover={reducedMotion ? undefined : { x: -2 }}>
-                <ChevronLeft className="h-5 w-5" />
-              </motion.span>
-            </motion.button>
-            <motion.button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                go(1);
-              }}
-              className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-surface/90 text-foreground shadow hover:bg-primary hover:text-white"
-              aria-label={t("next")}
-              {...tapProps}
-              whileHover={reducedMotion ? undefined : { scale: 1.08 }}
-              whileTap={reducedMotion ? undefined : { scale: 0.92 }}
-            >
-              <motion.span whileHover={reducedMotion ? undefined : { x: 2 }}>
-                <ChevronRight className="h-5 w-5" />
-              </motion.span>
-            </motion.button>
-            <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 gap-1.5">
-              {images.map((_, i) => (
-                <motion.button
-                  key={i}
-                  type="button"
-                  layout
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    goTo(i);
-                  }}
-                  className={`h-2 rounded-full ${
-                    i === index ? "bg-primary" : "w-2 bg-white/80 dark:bg-white/40"
-                  }`}
-                  animate={{
-                    width: i === index ? 24 : 8,
-                  }}
-                  whileHover={reducedMotion ? undefined : { scale: 1.2 }}
-                  transition={motionTransition(reducedMotion, gentleSpring)}
-                  aria-label={t("slide", { index: i + 1 })}
-                  aria-current={i === index ? "true" : undefined}
-                />
-              ))}
-            </div>
-          </>
-        ) : null}
-      </motion.div>
-
-      <dialog
-        ref={dialog}
-        aria-label={t("dialog")}
-        className="fixed inset-0 m-auto h-dvh max-h-none w-screen max-w-none bg-transparent p-4 backdrop:bg-black/90 open:flex open:items-center open:justify-center"
-        onClose={() => setLightboxOpen(false)}
+          onClick={() => {
+            setOpen(true);
+            dialog.current?.showModal();
+          }}>
+          <Image
+            src={images[index]} fill alt={t("imageAlt", { title, index: index + 1 })}
+            sizes="(max-width: 900px) 92vw, 55vw" loading="eager" fetchPriority="high"
+          />
+          <Maximize2 size={18} />
+        </button>
+        {controls}
+      </div>
+      {images.length > 1 && (
+        <div className="thumbnails">
+          {images.map((src, i) => (
+            <button type="button" key={src} onClick={() => setIndex(i)}
+              aria-label={t("slide", { index: i + 1 })} aria-current={index === i ? "true" : undefined}>
+              <Image src={src} fill alt="" sizes="100px" />
+            </button>
+          ))}
+        </div>
+      )}
+      <dialog ref={dialog} aria-label={t("dialog")} className="lightbox"
+        onClose={() => setOpen(false)}
         onClick={(event) => {
-          if (event.target === event.currentTarget) dialog.current?.close();
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowLeft") go(-1);
-          if (event.key === "ArrowRight") go(1);
-        }}
-      >
-        <motion.button
-          type="button"
-          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
-          onClick={() => dialog.current?.close()}
-          aria-label={t("close")}
-          whileHover={reducedMotion ? undefined : { rotate: 90, scale: 1.05 }}
-          whileTap={reducedMotion ? undefined : { scale: 0.95 }}
-          transition={gentleSpring}
-        >
-          <X className="h-5 w-5" />
-        </motion.button>
-        {lightboxOpen && (
-          <motion.div
-            className="relative h-[80dvh] w-full max-w-5xl"
-            initial={reducedMotion ? false : { opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={motionTransition(reducedMotion, gentleSpring)}
-          >
-            <Image
-              src={images[index]}
-              alt={t("enlargedAlt", { title })}
-              fill
-              className="object-contain"
-              sizes="(max-width: 1024px) 100vw, 1024px"
-            />
-          </motion.div>
+          if (event.currentTarget === event.target) dialog.current?.close();
+        }}>
+        <button type="button" className="scene-btn close" aria-label={t("close")} onClick={() => dialog.current?.close()}>
+          <X size={20} />
+        </button>
+        {open && (
+          <div className="expanded">
+            <Image src={images[index]} alt={t("imageAlt", { title, index: index + 1 })} fill sizes="100vw" />
+          </div>
         )}
+        {controls}
       </dialog>
-    </>
+    </div>
   );
 }

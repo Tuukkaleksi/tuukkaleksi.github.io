@@ -1,47 +1,40 @@
 "use client";
 
+import { ExternalLink, Headphones } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useInView } from "@/hooks/useInView";
+import { useState } from "react";
 
 const SOUNDCLOUD_EMBED =
-  "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2169952617&color=%230563bb&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true&visual=true";
+  "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2169952617&color=%238969f4&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true&visual=true";
 
 export function SoundCloudEmbed() {
   const t = useTranslations("about");
-  const { ref, isInView } = useInView({ rootMargin: "250px" });
+  const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border">
-      <div ref={ref} className="h-[166px] w-full bg-surface-muted">
-        {isInView && (
-          <iframe
-            title={t("soundcloudTitle")}
-            src={SOUNDCLOUD_EMBED}
-            className="h-full w-full border-0"
-            loading="lazy"
-            allow="autoplay"
-          />
-        )}
+    <div className="track">
+      {loaded ? (
+        <iframe title={t("soundcloudTitle")} src={SOUNDCLOUD_EMBED} className="h-[166px] w-full border-0" />
+      ) : (
+        <button type="button" onClick={() => setLoaded(true)}>
+          <Headphones size={27} />
+          <span>
+            <strong>FIN DE SEMANA</strong>
+            <small>{t("loadPlayer")}</small>
+          </span>
+          <span className="equalizer" aria-hidden>
+            {[17, 36, 22, 46, 67, 55, 37, 14, 26, 42, 59, 38, 17, 32, 54, 25, 16].map((height, i) => (
+              <i key={i} style={{ height }} />
+            ))}
+          </span>
+        </button>
+      )}
+      <div>
+        <a href="https://soundcloud.com/tjxkpulse" target="_blank" rel="noopener noreferrer">TJXKPULSE</a>
+        <a href="https://soundcloud.com/tjxkpulse/fin-de-semana" target="_blank" rel="noopener noreferrer">
+          SoundCloud <ExternalLink size={14} />
+        </a>
       </div>
-      <p className="border-t border-border bg-surface-muted px-3 py-2 text-xs text-secondary">
-        <a
-          href="https://soundcloud.com/tjxkpulse"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="prose-link"
-        >
-          TJXKPULSE
-        </a>
-        {" · "}
-        <a
-          href="https://soundcloud.com/tjxkpulse/fin-de-semana"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="prose-link"
-        >
-          FIN DE SEMANA
-        </a>
-      </p>
     </div>
   );
 }

@@ -1,28 +1,29 @@
 {
   "site": {
     "name": "Tuukka Pitkänen",
-    "title": "Tuukka Pitkänen — Portfolio",
-    "description": "Tuukka Pitkäsen portfolio: web-kehitys, React, ohjelmointiprojektit ja yhteistyöhön liittyvät tiedot.",
-    "location": "Oulu, Suomi",
-    "typedRoles": [
-      "Innokas",
-      "Suunnittelija",
-      "Ohjelmoija"
-    ]
+    "title": "Tuukka Pitkänen | Web-kehittäjä ja pelinkehittäjä Oulussa",
+    "description": "Olen Tuukka Pitkänen, oululainen web-kehittäjä ja pelinkehittäjä. Toteutan verkkosivuja ja React-sovelluksia yrityksille. Tutustu peleihini ja palveluihini.",
+    "location": "Oulu, Suomi"
   },
   "nav": {
     "hero": "Etusivu",
-    "about": "Tietoa",
+    "about": "Minusta",
     "resume": "Ansioluettelo",
-    "portfolio": "Portfolio",
-    "notes": "Muistiinpanot",
+    "portfolio": "Projektit",
+    "notes": "Kirjoitukset",
     "contact": "Ota yhteyttä",
     "market": "Palvelut",
     "mainMenu": "Päävalikko",
     "openMenu": "Avaa valikko",
     "closeMenu": "Sulje valikko",
     "backToTop": "Takaisin ylös",
-    "home": "Etusivu"
+    "home": "Etusivu",
+    "skip": "Siirry sisältöön",
+    "search": "Hae sivustolta",
+    "placeholder": "Hae projekteja, tekstejä ja palveluita…",
+    "empty": "Ei tuloksia. Kokeile projektin tai teknologian nimeä.",
+    "close": "Sulje",
+    "footerMenu": "Alatunnisteen linkit"
   },
   "preferences": {
     "language": "Kieli",
@@ -34,23 +35,17 @@
     "switchToFinnish": "Suomi"
   },
   "hero": {
-    "eyebrow": "Portfolio",
-    "cta": "Tutustu työhöni",
-    "announcement": "Eternal Cry on palannut — Alpha TBA · Windows / Steam",
-    "announcementLink": "Lue lisää"
-  },
-  "impactMetrics": {
-    "ariaLabel": "Vaikutusluvut",
-    "items": [
-      { "value": "4", "label": "Esittelyssä olevaa projektia" },
-      { "value": "3+", "label": "Vuotta ohjelmistokehitystä" },
-      { "value": "10+", "label": "Teknologiaa aktiivisessa käytössä" },
-      { "value": "2", "label": "Tukee kieltä" }
-    ]
+    "eyebrow": "Web- ja pelikehittäjä",
+    "description": "Rakennan verkkosivuja, web-sovelluksia ja indiepelejä Oulussa.",
+    "cta": "Katso projektit",
+    "services": "Palveluni",
+    "play": "Käynnistä animaatio",
+    "pause": "Pysäytä animaatio",
+    "landscape": "Seikkailija nuotiolla järvimaisemassa auringon laskiessa."
   },
   "about": {
-    "title": "Tietoa",
-    "role": "Web-suunnittelija & ohjelmoija",
+    "title": "Minusta",
+    "role": "Kehittäjä, suunnittelija ja muusikko",
     "tagline": "Energinen, sosiaalinen, itseoppivainen ja kuunteleva.",
     "facts": {
       "birthYear": {
@@ -61,24 +56,22 @@
         "label": "Kaupunki",
         "value": "Oulu, Suomi"
       },
-      "age": {
-        "label": "Ikä",
-        "value": "25"
-      },
       "degree": {
         "label": "Tutkinto",
         "value": "Merkonomi — Ohjelmistokehittäjä"
       }
     },
     "paragraphs": [
-      "Olen 25-vuotias oululainen, joka suhtautuu ohjelmointiin intohimoisesti. Sosiaalisuuteni ja kuuntelevaisuuteni auttavat minua ymmärtämään ihmisten tarpeita ja kääntämään ne toimiviksi digitaalisiksi ratkaisuiksi.",
-      "Olen ahkera tekijä, joka vie projektit päätökseen. Olen itseoppinut ohjelmoija ja olen tehnyt projekteja Reactilla, React Nativella, JavaScriptillä, HTML:llä, CSS:llä ja Java:lla — erityisesti React ja React Native ovat olleet keskiössä.",
-      "Vapaa-ajalla kuuntelen musiikkia, pelaan pelejä ja teen omaa musiikkia. Alla yksi kappaleistani SoundCloudista."
+      "Olen Tuukka, oululainen ohjelmistokehittäjä. Opiskelen tieto- ja viestintätekniikkaa Oulun ammattikorkeakoulussa.",
+      "Rakennan verkkosivuja ja sovelluksia Reactilla ja TypeScriptillä. Kehitän myös Unityllä Eternal Cry -peliä, johon suunnittelen kentät, kirjoitan koodin ja päätän, mitä kunkin oven takaa löytyy.",
+      "Teen myös musiikkia nimellä TJXKPULSE. Tässä yksi kappaleistani."
     ],
-    "soundcloudTitle": "SoundCloud — FIN DE SEMANA"
+    "soundcloudTitle": "SoundCloud — FIN DE SEMANA",
+    "resume": "Kokemus ja koulutus",
+    "loadPlayer": "Lataa SoundCloud-soitin"
   },
   "skills": {
-    "title": "Taidot",
+    "title": "Työkaluni",
     "description": "Ohjelmointi- ja työkalutaitoni tällä hetkellä."
   },
   "resume": {
@@ -86,7 +79,7 @@
     "profile": "Profiili",
     "education": "Koulutus",
     "experience": "Kokemus",
-    "summary": "25-vuotias Kemijärveltä kotoisin, armeija käytynä. Koulutukseltaan merkonomi. Vahvuuksina itseoppiminen, ahkeruus ja sosiaalisuus ryhmäprojekteissa. Kiinnostunut pelien ja verkkosivujen toteutuksesta.",
+    "summary": "Taustani yhdistää liiketalouden, ohjelmistokehityksen ja asiakaspalvelun. Minua kiinnostavat erityisesti verkko- ja pelikehitys.",
     "educationItems": [
       {
         "title": "Liiketalouden perustutkinto",
@@ -148,18 +141,20 @@
     ]
   },
   "portfolio": {
-    "title": "Portfolio",
+    "title": "Valitut projektit",
     "description": "Valitse kategoria tai avaa projektin sivu nähdäksesi lisätiedot ja kuvat.",
     "filters": {
       "all": "Kaikki",
-      "projects": "Projektit",
+      "projects": "Pelikehitys",
       "react": "React"
     },
     "readMore": "Lue lisää",
-    "viewCaseStudy": "Lue case study"
+    "viewCaseStudy": "Lue case study",
+    "next": "Seuraava projekti",
+    "featured": "Kehitteillä"
   },
   "notes": {
-    "title": "Muistiinpanot",
+    "title": "Kehittäjän muistiinpanot",
     "description": "Lyhyitä kirjoituksia pelisuunnittelusta, web-kehityksestä ja opituista aktiivisissa projekteissa.",
     "readMore": "Lue muistiinpano",
     "viewAll": "Kaikki muistiinpanot",
@@ -194,24 +189,25 @@
           "Molemmat projektit ovat tarkoituksella varhaisessa vaiheessa. Validoin tunnetta ja luettavuutta ennen täyttä sisältöputkea — sama kurinalaisuus kuin Neon Driftin arcade-loopeissa."
         ]
       }
-    }
+    },
+    "next": "Seuraava kirjoitus"
   },
   "contact": {
     "title": "Ota yhteyttä",
-    "sectionDescription": "Lähetä viesti — vastaan yleensä muutaman arkipäivän sisällä.",
+    "sectionDescription": "Onko sinulla projekti mielessä tai kysyttävää töistäni? Vastaan yleensä muutamassa arkipäivässä.",
     "detailsTitle": "Yhteystiedot",
     "locationLabel": "Asuinpaikka",
     "socialHint": "Voit ottaa yhteyttä myös sosiaalisen median kautta — linkit alla.",
     "formTitle": "Yhteydenottolomake",
     "form": {
-      "intro": "Kerro projektistasi, yhteistyöideastasi tai kysymyksestäsi. Kaikki kentät ovat pakollisia.",
+      "intro": "Kaikki kentät ovat pakollisia.",
       "name": "Nimesi",
       "email": "Sähköposti",
       "subject": "Aihe",
       "message": "Viesti",
       "submit": "Lähetä viesti",
       "sending": "Lähetetään…",
-      "privacy": "Viesti lähetetään turvallisesti sähköpostilla. Ei mailto-linkkejä — roskapostisuoja on käytössä.",
+      "privacy": "Viestisi lähetetään suoraan sähköpostiini.",
       "successTitle": "Viesti lähetetty",
       "successBody": "Kiitos yhteydenotosta. Palaan asiaan mahdollisimman pian.",
       "sendAnother": "Lähetä toinen viesti",
@@ -248,10 +244,9 @@
     "rights": "Kaikki oikeudet pidätetään."
   },
   "homeMarket": {
-    "title": "Digitaaliset palvelut",
-    "subtitle": "Premium käsityönä koodatut verkkosivut, SaaS-sovellukset ja pohjat yrityksille, jotka haluavat enemmän kuin valmiin teeman.",
-    "ctaPrimary": "Tutustu palveluihin",
-    "ctaSecondary": "Ota yhteyttä"
+    "title": "Verkkokehityspalvelut",
+    "subtitle": "Suunnittelen ja toteutan verkkopalveluja yrityksen ensimmäisestä sivustosta toimivaan tuoteprototyyppiin.",
+    "ctaPrimary": "Tutustu palveluihin"
   },
   "projectPage": {
     "back": "Takaisin portfolioon",
@@ -288,9 +283,9 @@
         "title": "Neon Drift",
         "subtitle": "Selainpohjainen survival-arcade",
         "descriptionTitle": "Kuvaus",
-        "description": "Neon Drift on erillinen selainpeli: väistä parvia joka suunnasta, rakenna synergioita ja kilpaile globaalilla tulostaululla. Alun perin piilotettu portfolio-kokeilu, nyt oma sovellus.",
+        "description": "Neon Drift on selaimessa pelattava selviytymispeli. Väistele vihollisparvia, yhdistele päivityksiä ja kilpaile paikasta tulostaululla.",
         "caseStudy": {
-          "title": "Case study — Neon Drift",
+          "title": "Projektin toteutus – Neon Drift",
           "role": "Solo-kehittäjä — pelisuunnittelu, Canvas 2D -toteutus, Next.js-kuori, tulostauluintegraatio",
           "problem": "Tarvitsin portfolioesimerkin, joka todistaa kokonaisen interaktiivisen tuotteen toimituksen — ei vain UI-demoja. Pelin piti toimia selaimessa ilman asennuksia, tuntua hyvältä näppäimistöllä ja kosketuksella ja jättää tilaa oikealle progression koukulle.",
           "approach": "Rakensin tiukan survival-loopin Canvas 2D:llä luettavilla upgrade-synergioilla ja uhkilla joka suunnasta. Sovelluskuori käyttää Next.js:ää reititykseen ja deployhin; Neon Postgres ja auth tulivat, kun globaali tulostaulu oli operatiivisesti perusteltu.",
@@ -311,23 +306,25 @@
             "value": "TypeScript · Canvas 2D · Next.js · Neon Postgres"
           }
         ],
-        "play": { "label": "Pelaa", "value": "Avaa Neon Drift" }
+        "play": {
+          "label": "Pelaa",
+          "value": "Avaa Neon Drift"
+        }
       },
       "eternal-cry": {
-        "title": "Eternal-Cry",
-        "subtitle": "Toimintatasohyppely — varhainen kehitys",
-        "descriptionTitle": "Eternal-Cry — selostus",
-        "description": "Toimintatasohyppelypeli, jossa on laaja tarina, taistelua, salaisuuksia ja vihollisia — tehty GameMakerilla TJAProjectsin alla. Projekti on palannut tauon jälkeen: osittain entisöity ja jälleen varhaisessa kehitysvaiheessa. Käytän siihen suurimman osan vapaa-ajastani. Oma nettisivu ja alpha-julkaisu ovat TBA; peli on suunniteltu Windowsille ja Steamiin. Lähdekoodi pysyy yksityisenä — ei julkista GitHubia.",
+        "title": "Eternal Cry",
+        "subtitle": "Tarinallinen toimintatasohyppely · Unity",
+        "descriptionTitle": "Kuvaus",
+        "description": "Rakensin Eternal Cryn uudelleen Unityllä. Tässä tarinallisessa toimintatasohyppelyssä pelaaja taistelee, tutkii kenttiä ja etsii salareittejä.",
         "caseStudy": {
-          "title": "Case study — Eternal-Cry",
-          "role": "Solo-kehittäjä TJAProjectsilla — suunnittelu, maailmanrakennus, tasonsuunnittelu ja GameMaker-toteutus",
-          "problem": "Eternal Cry jäi tauolle, kun laajuus kasvoi nopeammin kuin solo-kapasiteetti. Paluu vaati vauhdin uudelleenrakentamista ilman samaa ansa: loputonta suunnittelua ilman pelattavaa, palautettavaa ydintä.",
-          "approach": "Toin projektin takaisin palauttamalla toimivan osan, vakiinnuttamalla vertical slicen GameMakerissa ja rajaamalla seuraavan virstanpylvään varhaiseen alphaan eikä täyteen julkaisuun. Edistyminen mitataan pelattavissa huoneissa ja systeemeissä, ei ominaisuuslistoissa. Repo pysyy yksityisenä pelin edetessä.",
-          "outcome": "Eternal Cry on jälleen aktiivinen varhaisessa kehityksessä — osittain entisöity, uudistetulla visuaalisella suunnalla ja selkeämmällä polulla kohti Windows / Steam -alphaa. Se on edelleen pääasiallinen sivuprojektini, kun aikaa riittää.",
+          "title": "Projektin toteutus – Eternal Cry",
+          "role": "Kehitän peliä yksin TJAProjectsissa. Suunnittelen pelimaailman ja kentät sekä toteutan pelin Unityllä.",
+          "problem": "Alkuperäinen projekti kasvoi liian suureksi yhdelle kehittäjälle ja jäi tauolle. Palatessani halusin päästä etenemään yksi pelattava huone kerrallaan.",
+          "approach": "Rakensin pelin uudelleen Unityllä. Kenttiä suunnitellessani keskityin siihen, miten taistelut ja ympäristön tutkiminen vievät tarinaa eteenpäin.",
+          "outcome": "Eternal Cry on uudistunut kokonaan. Kehitän peliä edelleen Unityllä Windowsille ja tavoitteena on julkaisu Steamissa.",
           "learnings": [
-            "Tauolla olleen pelin palauttaminen voittaa aloittamisen alusta, jos vertical slice edelleen todistaa fantasian.",
-            "GameMaker pitää iteroinnin nopeana solo-narratiivitasohyppelyssä — työkalun hallinta on tärkeämpää kuin moottorin uutuusarvo.",
-            "Yksityinen kehitys voi pysyä kestävänä, kun virstanpylväät ovat pieniä, näkyviä ja sidottu pelattavaan todisteeseen."
+            "Jo yhdessä pelattavassa huoneessa voi kokeilla, miten taistelu sopii kentän rytmiin.",
+            "Pienet välitavoitteet helpottavat yksin tehtävään projektiin palaamista tauon jälkeen."
           ]
         },
         "meta": [
@@ -337,7 +334,7 @@
           },
           {
             "label": "Moottori",
-            "value": "GameMaker"
+            "value": "Unity"
           },
           {
             "label": "Studio",
@@ -348,26 +345,22 @@
             "value": "Windows · Steam"
           },
           {
-            "label": "Alpha",
-            "value": "TBA"
-          },
-          {
-            "label": "Nettisivu",
-            "value": "TBA"
-          },
-          {
             "label": "Tila",
-            "value": "Varhainen kehitys"
+            "value": "Kehitteillä"
+          },
+          {
+            "label": "Kuvakaappaukset",
+            "value": "Aiemmasta versiosta"
           }
         ]
       },
       "nothing-pending": {
         "title": "Nothing Pending",
-        "subtitle": "Next.js — varhainen kehitys",
+        "subtitle": "Asiakirjojen tarkastuspeli",
         "descriptionTitle": "Kuvaus",
-        "description": "Next.js-projekti, joka ammentaa inspiraationsa Papers, Please -pelistä. Pelaajat tarkistavat asiakirjoja ja tekevät paineen alla ratkaisuja. Erittäin varhaisessa kehitysvaiheessa.",
+        "description": "Tarkista asiakirjat ja päätä aikapaineen alla, kuka pääsee läpi. Next.js:llä toteutettu varhainen prototyyppi sai innoituksensa Papers, Please -pelistä.",
         "caseStudy": {
-          "title": "Case study — Nothing Pending",
+          "title": "Projektin toteutus – Nothing Pending",
           "role": "Solo-kehittäjä — järjestelmäsuunnittelu, UI-flow, Next.js-prototyyppi",
           "problem": "Halusin oppia, miten asiakirjatarkastuksen jännite toimii verkossa — lyhyet päätökset, moraalinen paino ja säännöt, jotka näyttävät neutraaleilta mutta kantavat seurauksia. Haaste on välittää paine ilman erillistä pelimoottoriputkea.",
           "approach": "Prototyyppi keskittyy yhteen tarkastuspöytäflow'hun: tarkista asiakirjat, ristiintarkista säännöt, hyväksy tai hylkää aikapaineessa. Next.js hoitaa reitityksen ja tilallisen UI:n; sisältö on strukturoitu niin, että uusia sääntöjä voi lisätä ilman kuoren uudelleenkirjoitusta.",
@@ -395,11 +388,11 @@
       },
       "the-archive-incident": {
         "title": "The Archive Incident",
-        "subtitle": "Next.js + PixiJS — varhainen kehitys",
+        "subtitle": "Tarinallinen pulmapeli",
         "descriptionTitle": "Kuvaus",
-        "description": "Keskivaikea pulmapeli Next.js:llä ja PixiJS:llä. Pelaajat kokoavat vihjeitä digitaalisesta arkistosta. Varhaisessa kehitysvaiheessa.",
+        "description": "Seuraa johtolankoja digitaalisessa arkistossa. Kehitän tätä tarinallista pulmapeliä Next.js:n, TypeScriptin ja PixiJS:n avulla.",
         "caseStudy": {
-          "title": "Case study — The Archive Incident",
+          "title": "Projektin toteutus – The Archive Incident",
           "role": "Solo-kehittäjä — pulmasuunnittelu, PixiJS-skenekerrokset, Next.js-integraatio",
           "problem": "Tarvitsin pulmakokemuksen, joka tuntuu tilalliselta ja konkreettiselta verkossa — ei vain lomakkeelta arvoituksilla. Vihjeiden piti linkittyä näyttöjen välillä ja vaikeustason pysyä keskivaikeana ilman epäreiluja loogisia hyppyjä.",
           "approach": "PixiJS renderöi arkistoskenet ja interaktiiviset hotspotit; Next.js omistaa navigoinnin, sisällön ja tulevan tallennuksen. Pulmat on kirjoitettu linkitetyiksi vihjeketjuiksi, jotta pelaaja rakentaa ymmärrystä usealta näkymältä.",
@@ -429,55 +422,76 @@
   },
   "market": {
     "meta": {
-      "title": "Palvelut — Tuukka Pitkänen",
-      "description": "Premium digitaaliset palvelut: brändisivustot, SaaS-sovellukset ja koodipohjat."
+      "title": "Verkkosivut ja web-sovellukset yrityksille Oulussa",
+      "description": "Verkkosivut, SaaS-prototyypit ja React-komponentit yrityksille Oulussa ja etänä. Tutustu Tuukka Pitkäsen palveluihin ja pyydä arviota projektistasi."
     },
     "hero": {
-      "eyebrow": "Premium digitaaliset palvelut",
-      "title": "Käsityönä koodattua ",
-      "titleAccent": "digitaalista luksusta.",
-      "description": "Tavalliset verkkosivut ovat menneisyyttä. Rakennan moderneja, salamannopeita ja mieleenpainuvia kokemuksia yrityksille, jotka vaativat parasta.",
-      "ctaPrimary": "Käynnistä projekti",
-      "ctaSecondary": "Selaa palveluita"
+      "eyebrow": "Palvelut · Oulu, Suomi",
+      "title": "Verkkosivut ja",
+      "accent": "sovellukset",
+      "description": "Suunnittelen ja toteutan yrityksille ja pienille tiimeille verkkosivuja, React-sovelluksia ja uudelleenkäytettäviä komponentteja.",
+      "ctaPrimary": "Aloita projekti",
+      "ctaSecondary": "Katso palvelut"
+    },
+    "island": {
+      "label": "Interaktiivinen 3D-saari, mökki ja vesiputous",
+      "hint": "Kierrä vetämällä",
+      "left": "Kierrä vasemmalle",
+      "right": "Kierrä oikealle"
     },
     "services": {
-      "title": "Erikoisosaaminen",
+      "title": "Palveluni",
       "brand": {
-        "title": "Brändisivustot",
-        "description": "Täysin mittatilaustyönä koodatut verkkosivustot, jotka viestivät yrityksesi arvoa. Ei valmisteemoja, vain puhdasta suorituskykyä (Next.js).",
+        "title": "Verkkosivut",
+        "description": "Uusi sivusto tai nykyisten sivujen uudistus, jonka avulla asiakkaasi löytävät palvelusi ja ottavat yhteyttä.",
         "features": [
-          "Pikselintarkka design",
-          "Salamannopea latausaika",
-          "Täysi SEO-optimointi"
-        ],
-        "cta": "Kysy lisää"
+          "Sivurakenne ja ulkoasun suunnittelu",
+          "Responsiivinen toteutus Next.js:llä",
+          "Yhteydenottolomakkeet ja hakukoneoptimoinnin perusteet"
+        ]
       },
       "saas": {
-        "badge": "Suosituin",
-        "title": "SaaS & Web App",
-        "description": "Monimutkaisemmat verkkosovellukset, käyttöliittymät ja palveluiden MVP-versiot. Integroituna tietokantoihin ja autentikointiin.",
+        "title": "Web-sovellukset ja SaaS",
+        "description": "Toimiva prototyyppi tai uusi ominaisuus nykyiseen palveluun. Aloitamme siitä, mitä käyttäjä haluaa tehdä.",
         "features": [
-          "Käyttäjähallinta (Auth)",
-          "Tietokanta-arkkitehtuuri",
-          "Skaalautuva koodikanta"
-        ],
-        "cta": "Aloita suunnittelu"
+          "Käyttäjäpolut ja käyttöliittymät",
+          "Toteutus Reactilla ja TypeScriptillä",
+          "Kirjautuminen, tietokannat ja rajapinnat"
+        ]
       },
       "templates": {
-        "title": "Koodipohjat",
-        "description": "Nopea ja kustannustehokas ratkaisu. Lisenssoi koodamiani valmiita, korkealaatuisia templaatteja ja komponentteja.",
+        "title": "Sivupohjat ja komponentit",
+        "description": "Uudelleenkäytettävä sivupohja tai kokoelma käyttöliittymäkomponentteja, jotka sopivat tiimisi projektiin.",
         "features": [
-          "Välitön toimitus",
-          "Helppo kustomointi",
-          "Korkea laatu"
-        ],
-        "cta": "Katso valikoima"
-      }
+          "Muokattavat sivupohjat",
+          "Saavutettavat React-komponentit",
+          "Käyttöönotto-ohjeet ja esimerkit"
+        ]
+      },
+      "cta": "Kysy palvelusta"
     },
-    "cta": {
-      "title": "Oletko valmis aloittamaan?",
-      "description": "Kerro minulle visiostasi. Suunnitellaan yhdessä ratkaisu, joka erottuu joukosta ja tuottaa tulosta.",
-      "button": "Ota yhteyttä"
-    }
+    "faq": {
+      "title": "Usein kysyttyä",
+      "items": [
+        {
+          "q": "Mitä projekti maksaa?",
+          "a": "Hintaan vaikuttavat sivumäärä, toiminnallisuudet ja integraatiot. Lähetä lyhyt kuvaus tarpeistasi. Tarkennan kanssasi avoimet kysymykset ennen arviota."
+        },
+        {
+          "q": "Mitä tarjouspyyntöön kannattaa kirjoittaa?",
+          "a": "Kerro, keitä varten palvelu rakennetaan, mitä heidän pitäisi pystyä tekemään ja mitä ominaisuuksia tarvitset. Voit liittää mukaan sivustosi osoitteen, toiveaikataulun ja alustavan budjetin."
+        },
+        {
+          "q": "Voitko kehittää nykyistä sivustoani?",
+          "a": "Kyllä. Lähetä sivuston julkinen osoite ja kuvaus toivomistasi muutoksista. Tutustun toteutukseen ja ehdotan, mistä kannattaa aloittaa."
+        },
+        {
+          "q": "Voiko kanssasi työskennellä etänä?",
+          "a": "Kyllä. Työskentelen Oulussa ja etänä. Voit ottaa yhteyttä suomeksi tai englanniksi."
+        }
+      ]
+    },
+    "contact": "Kerro projektistasi",
+    "subject": "Projektikysely"
   }
 }
