@@ -48,9 +48,20 @@ describe.each(routing.locales)("portfolio content (%s)", (locale) => {
     for (const project of projects) {
       expect(project.title).toBeTruthy();
       expect(project.images.length).toBeGreaterThan(0);
-      for (const asset of [project.coverImage, ...project.images]) {
+      expect(project.images[0].src).toBe(project.coverImage);
+      for (const { src: asset } of project.images) {
         expect(existsSync(join("public", asset)), asset).toBe(true);
       }
+    }
+  });
+
+  it("pairs the Eternal Cry Unity stills with localized captions and descriptions", () => {
+    const game = projects.find(({ slug }) => slug === "eternal-cry")!;
+    const titles = new Set(game.images.map((image) => image.title));
+    expect(titles.size).toBe(Object.keys(messages.projects.items["eternal-cry"].stills).length);
+    for (const image of game.images) {
+      expect(image.title).toBeTruthy();
+      expect(image.alt).toBeTruthy();
     }
   });
 

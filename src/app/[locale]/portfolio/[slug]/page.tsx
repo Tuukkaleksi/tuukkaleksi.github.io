@@ -55,7 +55,6 @@ export default async function ProjectPage({ params }: PageProps) {
 
   const t = await getTranslations("projectPage");
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  const images = [project.coverImage, ...project.images.filter((url) => url !== project.coverImage)];
   const trail = breadcrumbs(locale as Locale, [
     { name: messages.nav.portfolio, path: "/#portfolio" },
     { name: project.title, path: `/portfolio/${slug}` },
@@ -69,7 +68,7 @@ export default async function ProjectPage({ params }: PageProps) {
         <h1>{project.title}</h1>
         <p className="lede">{project.subtitle}</p>
         <div className="showcase">
-          <ProjectGallery images={images} title={project.title} />
+          <ProjectGallery images={project.images} title={project.title} />
           <div>
             <h2>{project.descriptionTitle || t("description")}</h2>
             <p className="copy">{project.description}</p>

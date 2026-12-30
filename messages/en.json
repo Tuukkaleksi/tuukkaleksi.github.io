@@ -313,9 +313,9 @@
       },
       "eternal-cry": {
         "title": "Eternal Cry",
-        "subtitle": "Story-driven action platformer · Unity",
+        "subtitle": "Story-driven 3D action game · Unity 6",
         "descriptionTitle": "About",
-        "description": "I rebuilt Eternal Cry in Unity. It’s a story-driven action platformer with combat, hidden paths and secrets to discover in each level.",
+        "description": "I rebuilt Eternal Cry in Unity 6. Follow the Nameless from the ruins of the Forgotten Chapel to Ashwell’s night market and face the Mourning Stag in the rain.",
         "caseStudy": {
           "title": "Case study — Eternal Cry",
           "role": "I’m the solo developer at TJAProjects. I design the world and levels and build the game in Unity.",
@@ -334,7 +334,7 @@
           },
           {
             "label": "Engine",
-            "value": "Unity"
+            "value": "Unity 6"
           },
           {
             "label": "Studio",
@@ -347,12 +347,50 @@
           {
             "label": "Status",
             "value": "In development"
-          },
-          {
-            "label": "Screenshots",
-            "value": "Earlier build"
           }
-        ]
+        ],
+        "stills": {
+          "01-vigil": {
+            "title": "The vigil",
+            "alt": "The Nameless sits by candlelight in the ruined chapel with the Mournblade propped beside him."
+          },
+          "02-the-nameless": {
+            "title": "The Nameless",
+            "alt": "An armoured traveller rests his greatsword on his shoulder beside the red divided-ring banner."
+          },
+          "03-forgotten-chapel": {
+            "title": "The Forgotten Chapel",
+            "alt": "The Nameless looks through successive broken arches beyond the rain-washed chapel steps."
+          },
+          "04-ashwell": {
+            "title": "Arrival in Ashwell",
+            "alt": "The Nameless passes through open timber gates into a square hung with lanterns and pennants."
+          },
+          "05-market": {
+            "title": "The night market",
+            "alt": "A cracked brass bell stands at the centre of Ashwell’s lantern-lit square, surrounded by timber shops."
+          },
+          "06-hollow-woods": {
+            "title": "Hollow Woods",
+            "alt": "Two lanterns frame a misty road leading into the pines."
+          },
+          "07-the-cart": {
+            "title": "The abandoned cart",
+            "alt": "A wheel lies beside the broken cart where the forest road forks."
+          },
+          "08-mourning-stag": {
+            "title": "The Mourning Stag",
+            "alt": "The Nameless faces the skull-masked Mourning Stag as a gold line cuts across the wet ground."
+          },
+          "09-encounter": {
+            "title": "In the grove",
+            "alt": "Lightning arcs down the Stag’s glowing antlers as it charges through the rain towards the Nameless."
+          },
+          "01-vigil-portrait": {
+            "title": "The vigil · Portrait",
+            "alt": "Candlelight catches the Mournblade beside the seated, hooded traveller."
+          }
+        }
       },
       "nothing-pending": {
         "title": "Nothing Pending",

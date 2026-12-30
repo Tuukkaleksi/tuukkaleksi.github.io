@@ -2,17 +2,27 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import type { ProjectImage } from "@/types";
 
-type ProjectGalleryProps = { images: string[]; title: string };
+type ProjectGalleryProps = { images: ProjectImage[]; title: string };
 
 export function ProjectGallery({ images, title }: ProjectGalleryProps) {
   const t = useTranslations("gallery");
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const imageId = useId();
   const start = useRef(0);
+  const current = images[index];
+  const alt = current.alt ?? t("imageAlt", { title, index: index + 1 });
+  const caption = current.title && (
+    <div className="still-caption" aria-live="polite" aria-atomic="true">
+      <span>{current.title}</span>
+      <span>{index + 1} / {images.length}</span>
+    </div>
+  );
 
   function go(delta: number) {
     setIndex((i) => (i + delta + images.length) % images.length);
@@ -44,24 +54,27 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
     >
       <div className="slide">
         <button type="button" aria-haspopup="dialog" className="zoom"
-          aria-label={t("openImage", { title })}
+          aria-label={t("openImage", { title: current.title ?? title })}
+          aria-describedby={current.alt ? imageId : undefined}
           onClick={() => {
             setOpen(true);
             dialog.current?.showModal();
           }}>
           <Image
-            src={images[index]} fill alt={t("imageAlt", { title, index: index + 1 })}
+            id={imageId} src={current.src} fill alt={alt}
             sizes="(max-width: 900px) 92vw, 55vw" loading="eager" fetchPriority="high"
           />
           <Maximize2 size={18} />
         </button>
         {controls}
       </div>
+      {caption}
       {images.length > 1 && (
         <div className="thumbnails">
-          {images.map((src, i) => (
+          {images.map(({ src, title: label }, i) => (
             <button type="button" key={src} onClick={() => setIndex(i)}
-              aria-label={t("slide", { index: i + 1 })} aria-current={index === i ? "true" : undefined}>
+              aria-label={[t("slide", { index: i + 1 }), label].filter(Boolean).join(" · ")}
+              aria-current={index === i ? "true" : undefined}>
               <Image src={src} fill alt="" sizes="100px" />
             </button>
           ))}
@@ -76,9 +89,12 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
           <X size={20} />
         </button>
         {open && (
-          <div className="expanded">
-            <Image src={images[index]} alt={t("imageAlt", { title, index: index + 1 })} fill sizes="100vw" />
-          </div>
+          <>
+            <div className="expanded">
+              <Image src={current.src} alt={alt} fill sizes="100vw" unoptimized={current.src.endsWith(".webp")} />
+            </div>
+            {caption}
+          </>
         )}
         {controls}
       </dialog>

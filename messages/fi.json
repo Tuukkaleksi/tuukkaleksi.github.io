@@ -313,9 +313,9 @@
       },
       "eternal-cry": {
         "title": "Eternal Cry",
-        "subtitle": "Tarinallinen toimintatasohyppely · Unity",
+        "subtitle": "Tarinallinen 3D-toimintapeli · Unity 6",
         "descriptionTitle": "Kuvaus",
-        "description": "Rakensin Eternal Cryn uudelleen Unityllä. Tässä tarinallisessa toimintatasohyppelyssä pelaaja taistelee, tutkii kenttiä ja etsii salareittejä.",
+        "description": "Rakensin Eternal Cryn uudelleen Unity 6:lla. Seuraa The Namelessin matkaa unohtuneen kappelin raunioilta Ashwellin yötorille ja kohtaa Mourning Stag kaatosateessa.",
         "caseStudy": {
           "title": "Projektin toteutus – Eternal Cry",
           "role": "Kehitän peliä yksin TJAProjectsissa. Suunnittelen pelimaailman ja kentät sekä toteutan pelin Unityllä.",
@@ -334,7 +334,7 @@
           },
           {
             "label": "Moottori",
-            "value": "Unity"
+            "value": "Unity 6"
           },
           {
             "label": "Studio",
@@ -347,12 +347,50 @@
           {
             "label": "Tila",
             "value": "Kehitteillä"
-          },
-          {
-            "label": "Kuvakaappaukset",
-            "value": "Aiemmasta versiosta"
           }
-        ]
+        ],
+        "stills": {
+          "01-vigil": {
+            "title": "Vartiohetki",
+            "alt": "The Nameless istuu raunioituneessa kappelissa kynttilänvalossa. Mournblade-miekka nojaa seinään hänen vieressään."
+          },
+          "02-the-nameless": {
+            "title": "The Nameless",
+            "alt": "Haarniskoitu kulkija lepuuttaa suurmiekkaa olallaan punaisen, katkenneella renkaalla koristellun viirin vieressä."
+          },
+          "03-forgotten-chapel": {
+            "title": "Unohdettu kappeli",
+            "alt": "The Nameless katsoo sateen kastelemilta kappelin portailta peräkkäisten, osin sortuneiden kivikaarien läpi."
+          },
+          "04-ashwell": {
+            "title": "Saapuminen Ashwelliin",
+            "alt": "The Nameless astuu avointen puuporttien läpi lyhdyin ja viirein koristellulle aukiolle."
+          },
+          "05-market": {
+            "title": "Yötori",
+            "alt": "Säröinen messinkikello seisoo Ashwellin lyhtyjen valaiseman torin keskellä puisten kaupparakennusten ympäröimänä."
+          },
+          "06-hollow-woods": {
+            "title": "Hollow Woods",
+            "alt": "Kaksi lyhtyä reunustaa sumuista tietä, joka johtaa mäntymetsään."
+          },
+          "07-the-cart": {
+            "title": "Hylätyt kärryt",
+            "alt": "Metsätien risteyksessä makaa irronnut pyörä rikkoutuneiden kärryjen vieressä."
+          },
+          "08-mourning-stag": {
+            "title": "The Mourning Stag",
+            "alt": "The Nameless kohtaa pääkallonaamiota kantavan Mourning Stagin. Kultainen viiva halkoo märkää maata."
+          },
+          "09-encounter": {
+            "title": "Metsäaukiolla",
+            "alt": "Salamat välähtelevät hirven hohtavissa sarvissa, kun se syöksyy sateen halki kohti The Namelessia."
+          },
+          "01-vigil-portrait": {
+            "title": "Vartiohetki · Pystykuva",
+            "alt": "Kynttilänvalo osuu Mournblade-miekkaan istuvan, hupullisen kulkijan vieressä."
+          }
+        }
       },
       "nothing-pending": {
         "title": "Nothing Pending",

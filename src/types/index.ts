@@ -9,13 +9,19 @@ export type ProjectCaseStudy = {
   learnings: string[];
 };
 
+export type ProjectImage = {
+  src: string;
+  title?: string;
+  alt?: string;
+};
+
 export type ProjectMeta = {
   slug: string;
   title: string;
   subtitle: string;
   category: ProjectCategory;
   coverImage: string;
-  images: string[];
+  images: ProjectImage[];
   meta: { label: string; value: string; href?: string }[];
   description: string;
   descriptionTitle?: string;

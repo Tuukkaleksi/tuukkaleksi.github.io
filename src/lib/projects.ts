@@ -7,6 +7,7 @@ type ProjectTranslation = {
   description: string;
   descriptionTitle?: string;
   meta: { label: string; value: string }[];
+  stills?: Record<string, { title: string; alt: string }>;
   play?: { label: string; value: string };
   caseStudy?: ProjectCaseStudy;
 };
@@ -16,6 +17,7 @@ export function getProjectsFromMessages(
 ): ProjectMeta[] {
   return projectBases.map((base) => {
     const translation = messages.projects.items[base.slug];
+    const sources = [base.coverImage, ...base.images.filter((url) => url !== base.coverImage)];
     const meta: ProjectMeta["meta"] = [...translation.meta];
     if (translation.play && base.playUrl) {
       meta.push({ ...translation.play, href: base.playUrl });
@@ -25,7 +27,10 @@ export function getProjectsFromMessages(
       slug: base.slug,
       category: base.category,
       coverImage: base.coverImage,
-      images: base.images,
+      images: sources.map((src) => {
+        const key = src.slice(src.lastIndexOf("/") + 1, src.lastIndexOf("."));
+        return { src, ...translation.stills?.[key] };
+      }),
       title: translation.title,
       subtitle: translation.subtitle,
       description: translation.description,

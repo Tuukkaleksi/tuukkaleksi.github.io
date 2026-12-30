@@ -66,7 +66,6 @@
 .cover { aspect-ratio: 16/9; overflow: hidden; border-radius: 16px; background: var(--panel); position: relative; }
 .cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #9995b333; }
 .cover img { object-fit: cover; transition: transform .45s; }
-.cover img[src*="eternalcry"] { scale: 1.06; }
 .project-info { display: flex; justify-content: space-between; gap: 14px; align-items: start; padding-top: 21px; }
 .project-info p { margin-top: 5px; font-size: .96rem; color: var(--sub); }
 .project-info svg { margin-top: 3px; }
@@ -171,8 +170,17 @@
 .prev { left: 10px; }
 .next { right: 10px; }
 .close { top: 14px; right: 14px; z-index: 1; }
+.gallery { container-type: inline-size; }
+.still-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: .9rem; font-weight: 500; }
+.still-caption span:last-child { color: var(--sub); font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lightbox .still-caption { position: absolute; inset: auto 5% 2%; margin: 0; color: white; }
+.lightbox .still-caption span:last-child { color: #ccc7e0; }
 .thumbnails { display: flex; gap: 10px; margin-top: 16px; }
-.thumbnails button { position: relative; width: 16%; max-width: 105px; aspect-ratio: 16/10; opacity: .7; }
+.thumbnails button { position: relative; flex: 1; max-width: 105px; aspect-ratio: 16/10; opacity: .7; }
+@container (max-width: 620px) {
+  .thumbnails:has(> :nth-child(7)) { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .thumbnails button { min-height: 38px; width: 100%; }
+}
 .thumbnails button[aria-current] { outline: 2px solid var(--accent); outline-offset: 3px; opacity: 1; }
 .thumbnails button:hover { opacity: 1; }
 .thumbnails img { object-fit: cover; border-radius: 5px; }
