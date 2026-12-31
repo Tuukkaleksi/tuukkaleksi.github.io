@@ -6,9 +6,9 @@ import { useId, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import type { ProjectImage } from "@/types";
 
-type ProjectGalleryProps = { images: ProjectImage[]; title: string };
+type ProjectGalleryProps = { images: ProjectImage[]; title: string; belowFold?: boolean };
 
-export function ProjectGallery({ images, title }: ProjectGalleryProps) {
+export function ProjectGallery({ images, title, belowFold }: ProjectGalleryProps) {
   const t = useTranslations("gallery");
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
@@ -62,7 +62,8 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
           }}>
           <Image
             id={imageId} src={current.src} fill alt={alt}
-            sizes="(max-width: 900px) 92vw, 55vw" loading="eager" fetchPriority="high"
+            sizes="(max-width: 900px) 92vw, 55vw" unoptimized={belowFold && current.src.endsWith(".webp")}
+            loading={belowFold ? "lazy" : "eager"} fetchPriority={belowFold ? "auto" : "high"}
           />
           <Maximize2 size={18} />
         </button>

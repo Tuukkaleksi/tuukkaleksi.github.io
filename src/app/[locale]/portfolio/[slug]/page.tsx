@@ -13,6 +13,7 @@ import { getAllProjectSlugs, getProjectsFromMessages } from "@/lib/projects";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbs, buildCreativeWorkJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { gameSlugs } from "@/content/game-slugs";
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -20,7 +21,9 @@ type PageProps = {
 
 export async function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
-    getAllProjectSlugs().map((slug) => ({ locale, slug })),
+    getAllProjectSlugs()
+      .filter((slug) => !gameSlugs.some(game => game === slug))
+      .map((slug) => ({ locale, slug })),
   );
 }
 

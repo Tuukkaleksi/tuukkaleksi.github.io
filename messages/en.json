@@ -281,19 +281,19 @@
     "items": {
       "neon-drift": {
         "title": "Neon Drift",
-        "subtitle": "Browser survival arcade",
+        "subtitle": "Roguelike survival shooter",
         "descriptionTitle": "About",
-        "description": "Neon Drift is a browser survival shooter. Dodge swarms, combine upgrades and compete for a place on the global leaderboard.",
+        "description": "Neon Drift is a free browser shooter. Dodge swarms across eight areas, turn your trail into a weapon and combine upgrades to survive the next boss.",
         "caseStudy": {
-          "title": "Case study — Neon Drift",
-          "role": "Solo developer — game design, Canvas 2D implementation, Next.js app shell, leaderboard integration",
-          "problem": "I needed a portfolio piece that proved I could ship a complete interactive product, not just UI demos. The game had to run in the browser without installs, feel good on keyboard and touch, and leave room for a real progression hook.",
-          "approach": "I built a tight survival loop on Canvas 2D with readable upgrade synergies and threats from all directions. The app shell uses Next.js for routing and deployment; Neon Postgres and auth arrived when a global leaderboard became worth the operational cost.",
-          "outcome": "Neon Drift graduated from a hidden experiment into a standalone playable product with its own deploy target and optional global scores. It demonstrates end-to-end delivery: feel, performance, persistence, and production hosting.",
+          "title": "Making Neon Drift",
+          "role": "Solo developer. I designed the combat, built the Canvas 2D game and connected its Next.js site to the leaderboard.",
+          "problem": "The player needs to see a way out even when the screen fills with projectiles. The same turn has to feel precise on a phone and a keyboard.",
+          "approach": "I made the ship’s trail part of the attack. Players can see where a pulse will travel before they dash. I kept combat in Canvas 2D and used Next.js and Neon Postgres for the site and global scores.",
+          "outcome": "Neon Drift runs in the browser without an install. Overdrive 2.4 includes eight areas, three ships, equipment evolutions and an Endless mode.",
           "learnings": [
-            "Validate the core loop locally before adding auth or database complexity.",
-            "Synergy readability matters more than raw upgrade count in replayable arcades.",
-            "Canvas 2D is still a strong choice when draw calls and particle counts are predictable."
+            "Test the first few waves before adding progression.",
+            "Preview a combination so players can see what their upgrade changes.",
+            "Keep scores and accounts separate from the combat loop."
           ]
         },
         "meta": [
@@ -309,6 +309,64 @@
         "play": {
           "label": "Play",
           "value": "Open Neon Drift"
+        },
+        "stills": {
+          "01-hangar": {
+            "title": "Salt Basin at sunset",
+            "alt": "The Drifter above Salt Basin at sunset on the Neon Drift launch screen."
+          },
+          "02-wake": {
+            "title": "Wake",
+            "alt": "A dash sends the glowing Wake back along a curved trail in Split Observatory."
+          },
+          "03-coil-regent": {
+            "title": "Coil Regent",
+            "alt": "The Coil Regent marks crossing attack lanes in Storm Relay."
+          },
+          "04-endless": {
+            "title": "Wave 42",
+            "alt": "A ship fires in several directions against a swarm in Endless."
+          },
+          "05-fleet": {
+            "title": "The Drifter",
+            "alt": "The Drifter inspection view with its Wake ability and ship mastery goals."
+          },
+          "06-upgrade": {
+            "title": "First upgrade",
+            "alt": "An upgrade choice between Wide Wake, Depth Charge and Sun Lance."
+          },
+          "07-triangulation": {
+            "title": "Triangulation",
+            "alt": "Sextant and Star Chart form Triangulation in the equipment preview."
+          },
+          "08-solar-crown": {
+            "title": "Solar Crown",
+            "alt": "The Drifter weaves between the Solar Crown’s beams in Dawn Vault."
+          },
+          "09-overdrive": {
+            "title": "Overdrive",
+            "alt": "Orbiting blades and a radial volley surround the Drifter in Endless."
+          },
+          "10-storm-relay": {
+            "title": "Storm Relay",
+            "alt": "The Drifter returns fire between red waves of projectiles in Storm Relay."
+          },
+          "11-salt-basin": {
+            "title": "Area select",
+            "alt": "The Salt Basin area selector shows the Drift Colossus and the first five waves."
+          },
+          "12-soundtrack": {
+            "title": "Soundtrack",
+            "alt": "The sound panel previews Critical Speed and its reactive lighting."
+          },
+          "13-achievements": {
+            "title": "Flight achievements",
+            "alt": "The flight category in the collection of 204 achievements."
+          },
+          "14-interference": {
+            "title": "Interference",
+            "alt": "The item library shows Reverb and Waveguide evolving into Interference."
+          }
         }
       },
       "eternal-cry": {
@@ -394,19 +452,19 @@
       },
       "nothing-pending": {
         "title": "Nothing Pending",
-        "subtitle": "Document review game",
+        "subtitle": "A border inspection story",
         "descriptionTitle": "About",
-        "description": "Review documents and decide who gets through under time pressure. This early Next.js prototype draws inspiration from Papers, Please.",
+        "description": "In Nothing Pending you check passports at Karsk Pass. A name on a permit leads back to the last train out of a flooded town. Who gets through?",
         "caseStudy": {
-          "title": "Case study — Nothing Pending",
-          "role": "Solo developer — systems design, UI flow, Next.js prototype",
-          "problem": "I wanted to learn how document-review tension translates to the web — short decisions, moral weight, and rules that look neutral but carry consequences. The challenge is conveying pressure without a dedicated game engine pipeline.",
-          "approach": "The prototype focuses on a single review desk flow: inspect documents, cross-check rules, approve or deny under time pressure. Next.js handles routing and stateful UI; content is structured so new rule sets can be added without rewriting the shell.",
-          "outcome": "Nothing Pending is in super early development with a playable desk loop and readable rule feedback. It validates that the Papers, Please formula can live inside a web app before investing in full narrative content.",
+          "title": "Building the checkpoint",
+          "role": "Solo developer. I designed the inspection rules, the desk interface and the flow between shifts in Next.js and TypeScript.",
+          "problem": "The desk needs to fit two documents, the traveller’s face and a changing set of rules. On a phone the player still needs to see both names before reaching for a stamp.",
+          "approach": "I kept the papers side by side and moved the controls below them on a phone. An inspection highlights the fields being compared. Between shifts the story moves outside the booth.",
+          "outcome": "The current build shows three days at the desk, with shift reports and night scenes that follow the people in the queue.",
           "learnings": [
-            "Bureaucratic UI is a feature — clarity and friction can coexist.",
-            "Rule exceptions are cheaper to test as data than as hard-coded branches.",
-            "Early prototypes should answer one question: does the decision feel consequential?"
+            "Keep both sides of a comparison visible.",
+            "Use the stamp to confirm the decision on the document itself.",
+            "Let a familiar name connect the desk to the next scene."
           ]
         },
         "meta": [
@@ -420,9 +478,79 @@
           },
           {
             "label": "Status",
-            "value": "Early development"
+            "value": "In development"
           }
-        ]
+        ],
+        "stills": {
+          "01-title": {
+            "title": "Karsk Pass",
+            "alt": "The Nothing Pending title screen at sunset outside Checkpoint 07."
+          },
+          "02-inspection-desk": {
+            "title": "At the desk",
+            "alt": "Milos Dax presents his passport and entry permit at the inspection window."
+          },
+          "03-compare-names": {
+            "title": "Two names",
+            "alt": "The passport reads Isaac Fenn and the permit reads Isaac Dax. Both names are highlighted."
+          },
+          "04-approved": {
+            "title": "Approved",
+            "alt": "A green approval stamp marks Rosa Venn’s entry permit."
+          },
+          "04-rejected": {
+            "title": "Rejected",
+            "alt": "A red rejection stamp marks Isaac’s permit after a name mismatch."
+          },
+          "05-rulebook": {
+            "title": "The rulebook",
+            "alt": "The inspector checks the entry rules for the first day."
+          },
+          "06-shift-summary": {
+            "title": "Shift report",
+            "alt": "The end of the shift lists decisions and credits against the evening sky."
+          },
+          "07-mobile-menu": {
+            "title": "Mobile menu",
+            "alt": "The watchtower and start shift menu on a portrait screen."
+          },
+          "08-mobile-desk": {
+            "title": "Mobile inspection",
+            "alt": "Milos Dax and his papers in the phone layout, with stamp controls below."
+          },
+          "09-mobile-rejected": {
+            "title": "Mobile ruling",
+            "alt": "A rejected permit and feedback appear on a phone."
+          },
+          "10-last-train": {
+            "title": "The last train",
+            "alt": "An electric train crosses a snowy bridge above Low Karsk in winter 1977."
+          },
+          "11-mobile-train": {
+            "title": "The last train on mobile",
+            "alt": "A portrait view of the locomotive above the departure ledger."
+          },
+          "12-radio-room": {
+            "title": "The carbon copy",
+            "alt": "A desk lamp illuminates a radio overlooking the mountains on the first night."
+          },
+          "13-oren-lin": {
+            "title": "Oren Lin",
+            "alt": "Railway engineer Oren Lin stands at the window on the second day."
+          },
+          "14-siding-nine": {
+            "title": "Siding Nine",
+            "alt": "Passengers wait at a snowbound platform beside a red signal."
+          },
+          "15-alba-vale": {
+            "title": "Alba Vale",
+            "alt": "Radio operator Alba Vale presents her papers on day three."
+          },
+          "16-dawn": {
+            "title": "The borrowed names",
+            "alt": "The sun rises over the valley beyond Checkpoint 07."
+          }
+        }
       },
       "the-archive-incident": {
         "title": "The Archive Incident",
@@ -531,5 +659,164 @@
     },
     "contact": "Tell me about your project",
     "subject": "Project inquiry"
+  },
+  "eternal": {
+    "nav": {
+      "overview": "Overview",
+      "world": "World",
+      "blade": "Mournblade",
+      "gallery": "Gallery",
+      "development": "Development"
+    },
+    "portfolio": "Portfolio",
+    "tagline": "A nameless knight. A world in mourning.",
+    "watch": "Watch showcase",
+    "explore": "Explore the world",
+    "scroll": "Scroll",
+    "status": "In development",
+    "pause": "Pause motion",
+    "resume": "Resume motion",
+    "film": "Eternal Cry · Cinematic montage",
+    "filmDescription": "A montage of Unity screenshots follows the Nameless from the candlelit chapel through Ashwell and into the woods. The Mourning Stag faces the knight in the rain. Instrumental music plays without dialogue.",
+    "filmError": "The showcase could not load.",
+    "filmAlt": "Open video",
+    "journey": "The world",
+    "worldIntro": "Follow the Nameless from a ruined chapel to the edge of the woods.",
+    "places": [
+      {
+        "name": "The Forgotten Chapel",
+        "description": "Rain falls through the broken arches. A few candles still burn beside a greatsword and the knight who carries it."
+      },
+      {
+        "name": "Ashwell",
+        "description": "Beyond the timber gates, lanterns sway above the market. At the heart of the square hangs a great brass bell, split down the middle."
+      },
+      {
+        "name": "Hollow Woods",
+        "description": "Two lanterns mark the way into the pines. At the fork in the road, an abandoned cart lies on its side."
+      },
+      {
+        "name": "The Mourning Stag",
+        "description": "A skull emerges from the mist. Gold cuts across the ground, and lightning races down a pair of antlers."
+      }
+    ],
+    "weapon": "Weapon study",
+    "bladeDescription": "The Nameless carries a greatsword with a dark steel core. Look closely at the guard. The diamond set into its centre appears again on the blade and on the banners of the chapel.",
+    "drag": "Drag to rotate",
+    "reset": "Reset view",
+    "left": "Rotate left",
+    "right": "Rotate right",
+    "bladeAlt": "A three-dimensional model of the Mournblade with silver edges, a dark fuller and a diamond-shaped guard.",
+    "media": "In-game captures",
+    "gallery": "Gallery",
+    "studio": "Solo development",
+    "devTitle": "Building Eternal Cry",
+    "notes": "Read the case study",
+    "return": "Back to portfolio",
+    "top": "Back to top",
+    "next": "Next project"
+  },
+  "neon": {
+    "play": "Play now",
+    "gameplay": "Gameplay",
+    "gallery": "Screenshots",
+    "back": "Portfolio",
+    "tagline": "Turn your trail into a weapon.",
+    "platform": "Free to play",
+    "browser": "In your browser",
+    "hangar": "Hangar",
+    "left": "Rotate left",
+    "right": "Rotate right",
+    "reset": "Reset view",
+    "shipAlt": "A 3D model of the Drifter with swept white wings, a red stripe and twin blue engines.",
+    "shipNote": "The Drifter",
+    "shipText": "The Drifter leaves a trail wherever you fly. Thread a line through the swarm, then dash to send a pulse back along the curve. A tight turn can hit the same pack twice.",
+    "guide": "Flight guide",
+    "guideTitle": "Survive the swarm",
+    "steps": [
+      {
+        "tab": "Wake",
+        "title": "Double back",
+        "body": "Lead enemies into your trail. Dash out of danger and watch the Wake travel back through the swarm."
+      },
+      {
+        "tab": "Upgrades",
+        "title": "Build on the fly",
+        "body": "Choose one of three upgrades. The next offer changes with each run. Pair Sextant with Star Chart to form Triangulation."
+      },
+      {
+        "tab": "Bosses",
+        "title": "Read the beams",
+        "body": "The Coil Regent marks its firing lanes before the beams cross. Find a gap and leave yourself room to turn."
+      },
+      {
+        "tab": "Endless",
+        "title": "Go past wave 42",
+        "body": "Keep your chain alive as the screen fills up. Orbiting blades cover your turns while volleys clear space ahead."
+      }
+    ],
+    "media": "Overdrive 2.4",
+    "credits": "Development",
+    "about": "Behind the game",
+    "notes": "Read the case study",
+    "top": "Back to top",
+    "next": "Next project",
+    "drag": "Drag to rotate",
+    "pause": "Pause motion",
+    "resume": "Resume motion"
+  },
+  "pending": {
+    "pass": "Karsk Pass",
+    "checkpoint": "Checkpoint 07",
+    "pitch": "Two documents. One stamp.\nWho gets through?",
+    "enter": "Inspect a case",
+    "gallery": "Screenshots",
+    "preview": "Interactive preview",
+    "desk": "At the desk",
+    "day": "Day 01",
+    "story": "After hours",
+    "log": "Night log",
+    "board": "Daily bulletin",
+    "rule": "Names must match.",
+    "quote": "“Fenn is my real name. Dax kept me safe.”",
+    "passport": "Passport",
+    "permit": "Entry permit",
+    "name": "Name",
+    "country": "Country",
+    "purpose": "Purpose",
+    "family": "Family",
+    "expires": "Valid through",
+    "accept": "Approve",
+    "reject": "Reject",
+    "accepted": "Approved",
+    "rejected": "Rejected",
+    "retry": "Try again",
+    "outcomes": [
+      "You let Isaac through under a borrowed name. The permit breaks the rule.",
+      "You turned Isaac away. His papers disagree, just as he told you."
+    ],
+    "prologue": "Winter 1977",
+    "train": "The last train",
+    "trainText": "Forty-three people took the last train out of Low Karsk. By morning, the reservoir had swallowed the town. Years later, a passenger stands at your window with two names.",
+    "archive": "Shift archive",
+    "about": "Development",
+    "notes": "Read the case study",
+    "scenes": [
+      {
+        "label": "Night 01",
+        "title": "The carbon copy",
+        "text": "A call comes in from Alba Vale. Somewhere across the valley, a passenger list still exists."
+      },
+      {
+        "label": "Night 02",
+        "title": "Siding Nine",
+        "text": "Families gather under the station clock. Oren Lin waits in the cab of a train that should have made its last trip years ago."
+      },
+      {
+        "label": "Night 03",
+        "title": "The borrowed names",
+        "text": "Dawn reaches the checkpoint. The people behind the names are finally in view."
+      }
+    ]
   }
 }

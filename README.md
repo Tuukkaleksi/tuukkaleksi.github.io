@@ -112,7 +112,6 @@ Copy [`.env.example`](./.env.example) to `.env.local`. Never commit secrets.
 | `RESEND_API_KEY` | Contact form | Resend API key |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Optional | Cloudflare Turnstile (client) |
 | `TURNSTILE_SECRET_KEY` | Optional | Turnstile verification (server) |
-| `NEXT_PUBLIC_NEON_DRIFT_URL` | Optional | External play link for Neon Drift |
 
 The static homepage requests a fresh token from `GET /api/contact` when the form approaches the viewport. Keep this endpoint uncached. Configure both Turnstile keys to enable verification. Rate limits apply per server process and reset when it restarts.
 

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { getMessagesForLocale } from "@/i18n/messages";
+import { gameSlugs } from "@/content/game-slugs";
 import { routing } from "@/i18n/routing";
 import { getAllNoteSlugs, getNotesFromMessages } from "./notes";
 import { getAllProjectSlugs, getProjectsFromMessages } from "./projects";
@@ -55,22 +56,23 @@ describe.each(routing.locales)("portfolio content (%s)", (locale) => {
     }
   });
 
-  it("pairs the Eternal Cry Unity stills with localized captions and descriptions", () => {
-    const game = projects.find(({ slug }) => slug === "eternal-cry")!;
+  it.each(gameSlugs)("pairs %s stills with localized captions and descriptions", (slug) => {
+    const game = projects.find((project) => project.slug === slug)!;
     const titles = new Set(game.images.map((image) => image.title));
-    expect(titles.size).toBe(Object.keys(messages.projects.items["eternal-cry"].stills).length);
+    expect(titles.size).toBe(Object.keys(messages.projects.items[slug].stills).length);
     for (const image of game.images) {
       expect(image.title).toBeTruthy();
       expect(image.alt).toBeTruthy();
     }
   });
 
-  it("keeps the Neon Drift category separate from the optional localized play link", () => {
+  it("links to the released Neon Drift game and ships the complete WebP gallery", () => {
     const neon = projects.find((project) => project.slug === "neon-drift")!;
     const copy = messages.projects.items["neon-drift"];
     expect(neon.meta.slice(0, 2)).toEqual(copy.meta);
-    const playUrl = process.env.NEXT_PUBLIC_NEON_DRIFT_URL?.trim();
-    expect(neon.meta.slice(2)).toEqual(playUrl ? [{ ...copy.play, href: playUrl }] : []);
+    expect(neon.meta.slice(2)).toEqual([{ ...copy.play, href: "https://playneondrift.me/" }]);
+    expect(neon.images).toHaveLength(14);
+    expect(neon.images.every(({ src }) => src.endsWith(".webp"))).toBe(true);
   });
 
   it("gives each page its own canonical URL and matching language alternatives", () => {

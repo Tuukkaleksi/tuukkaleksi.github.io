@@ -281,19 +281,19 @@
     "items": {
       "neon-drift": {
         "title": "Neon Drift",
-        "subtitle": "Selainpohjainen survival-arcade",
+        "subtitle": "Selaimessa pelattava roguelike-räiskintä",
         "descriptionTitle": "Kuvaus",
-        "description": "Neon Drift on selaimessa pelattava selviytymispeli. Väistele vihollisparvia, yhdistele päivityksiä ja kilpaile paikasta tulostaululla.",
+        "description": "Neon Drift on maksuton selainpeli. Väistele parvia kahdeksalla alueella, käytä lentovanaasi aseena ja yhdistele varusteita ennen seuraavaa pomotaistelua.",
         "caseStudy": {
-          "title": "Projektin toteutus – Neon Drift",
-          "role": "Solo-kehittäjä — pelisuunnittelu, Canvas 2D -toteutus, Next.js-kuori, tulostauluintegraatio",
-          "problem": "Tarvitsin portfolioesimerkin, joka todistaa kokonaisen interaktiivisen tuotteen toimituksen — ei vain UI-demoja. Pelin piti toimia selaimessa ilman asennuksia, tuntua hyvältä näppäimistöllä ja kosketuksella ja jättää tilaa oikealle progression koukulle.",
-          "approach": "Rakensin tiukan survival-loopin Canvas 2D:llä luettavilla upgrade-synergioilla ja uhkilla joka suunnasta. Sovelluskuori käyttää Next.js:ää reititykseen ja deployhin; Neon Postgres ja auth tulivat, kun globaali tulostaulu oli operatiivisesti perusteltu.",
-          "outcome": "Neon Drift kasvoi piilotetusta kokeilusta erilliseksi pelattavaksi tuotteeksi omalla deploy-kohteella ja valinnaisilla globaaleilla pisteillä. Se näyttää end-to-end-toimituksen: tuntuma, suorituskyky, pysyvyys ja tuotantohostaus.",
+          "title": "Neon Driftin toteutus",
+          "role": "Tein pelin yksin. Suunnittelin taistelut, toteutin pelin Canvas 2D:llä ja liitin tulostaulun Next.js-sivustoon.",
+          "problem": "Pelaajan täytyy nähdä pakoreitti, vaikka ruutu täyttyy ammuksista. Käännösten pitää tuntua tarkoilta sekä kosketusnäytöllä että näppäimistöllä.",
+          "approach": "Tein aluksen lentovanasta osan hyökkäystä. Pelaaja näkee pulssin reitin jo ennen syöksyä. Toteutin taistelut Canvas 2D:llä ja käytin sivustoon ja tulostauluun Next.js:ää ja Neon Postgresia.",
+          "outcome": "Peli toimii selaimessa ilman asennusta. Overdrive 2.4 sisältää kahdeksan aluetta, kolme alusta, yhdisteltäviä varusteita ja Endless-pelitilan.",
           "learnings": [
-            "Validoi ydinloop paikallisesti ennen auth- tai tietokantamonimutkaisuutta.",
-            "Synergioiden luettavuus on tärkeämpää kuin upgradejen määrä toistettavissa arcade-peleissä.",
-            "Canvas 2D on edelleen vahva valinta, kun piirrot ja partikkelit pysyvät ennustettavina."
+            "Testaa ensimmäiset aallot ennen kuin lisäät etenemisjärjestelmän.",
+            "Näytä esikatselussa, mitä varusteiden yhdistäminen muuttaa.",
+            "Pidä tulostaulu ja käyttäjätilit erillään taistelun toteutuksesta."
           ]
         },
         "meta": [
@@ -309,6 +309,64 @@
         "play": {
           "label": "Pelaa",
           "value": "Avaa Neon Drift"
+        },
+        "stills": {
+          "01-hangar": {
+            "title": "Auringonlasku Salt Basinissa",
+            "alt": "Drifter lentää Salt Basinin yllä auringon laskiessa Neon Driftin aloitusvalikossa."
+          },
+          "02-wake": {
+            "title": "Wake",
+            "alt": "Syöksy lähettää hohtavan Wake-pulssin takaisin kaartuvaa lentovanaa pitkin Split Observatoryssa."
+          },
+          "03-coil-regent": {
+            "title": "Coil Regent",
+            "alt": "Coil Regent merkitsee risteävät tulilinjat Storm Relayssa."
+          },
+          "04-endless": {
+            "title": "Aalto 42",
+            "alt": "Alus tulittaa parvea useaan suuntaan Endless-tilassa."
+          },
+          "05-fleet": {
+            "title": "Drifter",
+            "alt": "Drifterin esittelynäkymässä näkyvät Wake-kyky ja aluksen hallintaan liittyvät tavoitteet."
+          },
+          "06-upgrade": {
+            "title": "Ensimmäinen päivitys",
+            "alt": "Tarjolla on kolme päivitystä, Wide Wake, Depth Charge ja Sun Lance."
+          },
+          "07-triangulation": {
+            "title": "Triangulation",
+            "alt": "Sextant ja Star Chart muodostavat Triangulationin varusteiden esikatselussa."
+          },
+          "08-solar-crown": {
+            "title": "Solar Crown",
+            "alt": "Drifter väistelee Solar Crownin säteitä Dawn Vaultissa."
+          },
+          "09-overdrive": {
+            "title": "Overdrive",
+            "alt": "Kiertävät terät ja joka suuntaan leviävä yhteislaukaus ympäröivät Drifterin Endless-tilassa."
+          },
+          "10-storm-relay": {
+            "title": "Storm Relay",
+            "alt": "Drifter vastaa tuleen punaisten ammusten välissä Storm Relayssa."
+          },
+          "11-salt-basin": {
+            "title": "Alueen valinta",
+            "alt": "Salt Basinin valintanäkymässä näkyvät Drift Colossus ja viisi ensimmäistä aaltoa."
+          },
+          "12-soundtrack": {
+            "title": "Musiikki",
+            "alt": "Äänivalikossa voi esikuunnella Critical Speed -kappaletta ja kokeilla musiikkiin reagoivaa valaistusta."
+          },
+          "13-achievements": {
+            "title": "Lentosaavutukset",
+            "alt": "Lentämiseen liittyvät saavutukset 204 saavutuksen kokoelmassa."
+          },
+          "14-interference": {
+            "title": "Interference",
+            "alt": "Varustekirjastossa Reverb ja Waveguide yhdistyvät Interferenceksi."
+          }
         }
       },
       "eternal-cry": {
@@ -394,19 +452,19 @@
       },
       "nothing-pending": {
         "title": "Nothing Pending",
-        "subtitle": "Asiakirjojen tarkastuspeli",
+        "subtitle": "Tarina rajatarkastuspisteellä",
         "descriptionTitle": "Kuvaus",
-        "description": "Tarkista asiakirjat ja päätä aikapaineen alla, kuka pääsee läpi. Next.js:llä toteutettu varhainen prototyyppi sai innoituksensa Papers, Please -pelistä.",
+        "description": "Nothing Pendingissä tarkastat passeja Karskin solassa. Yksi nimi johtaa tulvan alle jääneestä kaupungista lähteneeseen viimeiseen junaan. Kenet päästät läpi?",
         "caseStudy": {
-          "title": "Projektin toteutus – Nothing Pending",
-          "role": "Solo-kehittäjä — järjestelmäsuunnittelu, UI-flow, Next.js-prototyyppi",
-          "problem": "Halusin oppia, miten asiakirjatarkastuksen jännite toimii verkossa — lyhyet päätökset, moraalinen paino ja säännöt, jotka näyttävät neutraaleilta mutta kantavat seurauksia. Haaste on välittää paine ilman erillistä pelimoottoriputkea.",
-          "approach": "Prototyyppi keskittyy yhteen tarkastuspöytäflow'hun: tarkista asiakirjat, ristiintarkista säännöt, hyväksy tai hylkää aikapaineessa. Next.js hoitaa reitityksen ja tilallisen UI:n; sisältö on strukturoitu niin, että uusia sääntöjä voi lisätä ilman kuoren uudelleenkirjoitusta.",
-          "outcome": "Nothing Pending on erittäin varhaisessa kehityksessä pelattavalla pöytäloopilla ja luettavalla sääntöpalautteella. Se validoi, että Papers, Please -kaava voi elää web-sovelluksessa ennen täyttä narratiivisisältöä.",
+          "title": "Tarkastuspisteen toteutus",
+          "role": "Tein pelin yksin. Suunnittelin tarkastussäännöt, työpöydän käyttöliittymän ja työvuorojen väliset siirtymät Next.js:llä ja TypeScriptillä.",
+          "problem": "Työpöydälle piti mahduttaa kaksi asiakirjaa, matkustajan kasvot ja vaihtuvat säännöt. Myös puhelimella pelaajan pitää nähdä molemmat nimet ennen leimaamista.",
+          "approach": "Jätin paperit rinnakkain ja siirsin painikkeet niiden alle puhelimella. Tarkastus korostaa vertailtavat kentät. Vuorojen välissä tarina jatkuu kopin ulkopuolella.",
+          "outcome": "Nykyisessä versiossa näkyy kolme työpäivää, vuororaportit ja öiset kohtaukset, joissa seurataan jonosta tuttuja ihmisiä.",
           "learnings": [
-            "Byrokraattinen UI on ominaisuus — selkeys ja kitka voivat olla samaan aikaan.",
-            "Sääntöpoikkeukset on halvempaa testata datana kuin kovakoodattuina haaroina.",
-            "Varhaisen prototyypin pitää vastata yhteen kysymykseen: tuntuuko päätös merkitykselliseltä?"
+            "Pidä molemmat vertailtavat tiedot näkyvissä.",
+            "Vahvista päätös leimalla suoraan asiakirjaan.",
+            "Yhdistä työpöytä ja seuraava kohtaus tutun nimen avulla."
           ]
         },
         "meta": [
@@ -420,9 +478,79 @@
           },
           {
             "label": "Tila",
-            "value": "Varhainen kehitys"
+            "value": "Kehitteillä"
           }
-        ]
+        ],
+        "stills": {
+          "01-title": {
+            "title": "Karskin sola",
+            "alt": "Nothing Pendingin aloitusruutu auringon laskiessa tarkastuspisteen 07 taakse."
+          },
+          "02-inspection-desk": {
+            "title": "Tarkastuspöytä",
+            "alt": "Milos Dax esittää passinsa ja maahantulolupansa tarkastusluukulla."
+          },
+          "03-compare-names": {
+            "title": "Kaksi nimeä",
+            "alt": "Passissa lukee Isaac Fenn ja luvassa Isaac Dax. Molemmat nimet on korostettu."
+          },
+          "04-approved": {
+            "title": "Hyväksytty",
+            "alt": "Vihreä hyväksyntäleima Rosa Vennin maahantuloluvassa."
+          },
+          "04-rejected": {
+            "title": "Hylätty",
+            "alt": "Isaacin luvassa on punainen hylkäysleima nimien eroavaisuuden vuoksi."
+          },
+          "05-rulebook": {
+            "title": "Sääntökirja",
+            "alt": "Tarkastaja lukee ensimmäisen päivän maahantulosääntöjä."
+          },
+          "06-shift-summary": {
+            "title": "Vuororaportti",
+            "alt": "Työvuoron päätökset ja ansiot iltataivasta vasten."
+          },
+          "07-mobile-menu": {
+            "title": "Mobiilivalikko",
+            "alt": "Vartiotorni ja työvuoron aloitusvalikko pystynäytöllä."
+          },
+          "08-mobile-desk": {
+            "title": "Tarkastus puhelimella",
+            "alt": "Milos Dax ja hänen paperinsa puhelimen näytöllä. Leimat ovat alareunassa."
+          },
+          "09-mobile-rejected": {
+            "title": "Päätös puhelimella",
+            "alt": "Hylätty lupa ja päätöksen palaute puhelimella."
+          },
+          "10-last-train": {
+            "title": "Viimeinen juna",
+            "alt": "Sähköjuna ylittää lumisen sillan Low Karskissa talvella 1977."
+          },
+          "11-mobile-train": {
+            "title": "Viimeinen juna puhelimella",
+            "alt": "Veturin alla näkyy lähtöluettelon teksti pystynäytöllä."
+          },
+          "12-radio-room": {
+            "title": "Jäljennös",
+            "alt": "Pöytälamppu valaisee radiota vuorten edustalla ensimmäisenä yönä."
+          },
+          "13-oren-lin": {
+            "title": "Oren Lin",
+            "alt": "Veturinkuljettaja Oren Lin saapuu luukulle toisena päivänä."
+          },
+          "14-siding-nine": {
+            "title": "Sivuraide yhdeksän",
+            "alt": "Matkustajat odottavat lumisella laiturilla punaisen opastimen vieressä."
+          },
+          "15-alba-vale": {
+            "title": "Alba Vale",
+            "alt": "Radisti Alba Vale esittää paperinsa kolmantena päivänä."
+          },
+          "16-dawn": {
+            "title": "Lainatut nimet",
+            "alt": "Aurinko nousee laakson ylle tarkastuspisteen 07 takana."
+          }
+        }
       },
       "the-archive-incident": {
         "title": "The Archive Incident",
@@ -531,5 +659,164 @@
     },
     "contact": "Kerro projektistasi",
     "subject": "Projektikysely"
+  },
+  "eternal": {
+    "nav": {
+      "overview": "Etusivu",
+      "world": "Maailma",
+      "blade": "Mournblade",
+      "gallery": "Galleria",
+      "development": "Kehitys"
+    },
+    "portfolio": "Portfolio",
+    "tagline": "Nimetön ritari. Sureva maailma.",
+    "watch": "Katso esittely",
+    "explore": "Tutki maailmaa",
+    "scroll": "Vieritä",
+    "status": "Kehitteillä",
+    "pause": "Pysäytä liike",
+    "resume": "Jatka liikettä",
+    "film": "Eternal Cry · Kuvakooste",
+    "filmDescription": "Unity-pelikuvista koostettu esittely seuraa nimetöntä ritaria kynttilöiden valaisemasta kappelista Ashwellin kautta metsään. Mourning Stag kohtaa ritarin sateessa. Taustalla soi instrumentaalimusiikki.",
+    "filmError": "Esittelyvideon lataaminen epäonnistui.",
+    "filmAlt": "Avaa video",
+    "journey": "Pelimaailma",
+    "worldIntro": "Seuraa nimettömän ritarin matkaa kappelin raunioilta metsän reunalle.",
+    "places": [
+      {
+        "name": "Unohdettu kappeli",
+        "description": "Sade siivilöityy särkyneiden holvikaarien läpi. Muutama kynttilä palaa yhä suurmiekan ja sitä kantavan ritarin vieressä."
+      },
+      {
+        "name": "Ashwell",
+        "description": "Puuporttien takana lyhdyt keinuvat torin yllä. Keskellä aukiota riippuu valtava messinkikello, jonka kyljessä kulkee syvä halkeama."
+      },
+      {
+        "name": "Hollow Woods",
+        "description": "Kaksi lyhtyä osoittaa tien mäntymetsään. Tienhaarassa lojuvat hylätyt kärryt."
+      },
+      {
+        "name": "Mourning Stag",
+        "description": "Sumusta ilmestyy pääkallo. Kultainen viiva halkoo maata, ja salamat kiitävät pitkin sarvia."
+      }
+    ],
+    "weapon": "Ase lähikuvassa",
+    "bladeDescription": "Nimettömän ritarin suurmiekan ydin on tummaa terästä. Katso tarkasti kahvan väistintä. Sen keskelle upotettu vinoneliö toistuu terässä ja kappelin viireissä.",
+    "drag": "Kierrä vetämällä",
+    "reset": "Palauta näkymä",
+    "left": "Kierrä vasemmalle",
+    "right": "Kierrä oikealle",
+    "bladeAlt": "Kolmiulotteinen malli Mournblade-miekasta, jossa on hopeanhohtoiset särmät, tumma veriura ja vinoneliö väistimessä.",
+    "media": "Kuvia pelistä",
+    "gallery": "Galleria",
+    "studio": "Yhden kehittäjän peli",
+    "devTitle": "Eternal Cryn kehitys",
+    "notes": "Lue pelin kehityksestä",
+    "return": "Takaisin portfolioon",
+    "top": "Takaisin ylös",
+    "next": "Seuraava projekti"
+  },
+  "neon": {
+    "play": "Pelaa nyt",
+    "gameplay": "Pelaaminen",
+    "gallery": "Pelikuvat",
+    "back": "Portfolio",
+    "tagline": "Tee lentovanastasi ase.",
+    "platform": "Maksuton",
+    "browser": "Suoraan selaimessa",
+    "hangar": "Hangaari",
+    "left": "Käännä vasemmalle",
+    "right": "Käännä oikealle",
+    "reset": "Palauta näkymä",
+    "shipAlt": "Drifterin 3D-malli, jossa on valkoiset nuolisiivet, punainen raita ja kaksi sinisenä hohtavaa moottoria.",
+    "shipNote": "Drifter",
+    "shipText": "Drifter jättää jälkeensä valovanan. Lennä parven läpi ja syöksy eteenpäin, niin pulssi kulkee vanaa pitkin takaisin. Tiukalla käännöksellä voit osua samaan parveen kahdesti.",
+    "guide": "Lento-opas",
+    "guideTitle": "Selviä parvesta",
+    "steps": [
+      {
+        "tab": "Wake",
+        "title": "Käänny takaisin",
+        "body": "Houkuttele viholliset lentovanaasi. Syöksy turvaan ja anna Wake-pulssin kulkea vanaa pitkin takaisin parven läpi."
+      },
+      {
+        "tab": "Päivitykset",
+        "title": "Varusta lennossa",
+        "body": "Valitse yksi kolmesta päivityksestä. Tarjonta vaihtelee pelikerrasta toiseen. Yhdistä Sextant ja Star Chart, niin saat Triangulationin."
+      },
+      {
+        "tab": "Pomot",
+        "title": "Väistä säteet",
+        "body": "Coil Regent merkitsee tulilinjansa ennen kuin säteet risteävät. Etsi aukko ja jätä itsellesi tilaa kääntyä."
+      },
+      {
+        "tab": "Endless",
+        "title": "Yli 42 aallon",
+        "body": "Pidä osumaketju yllä ruudun täyttyessä. Kiertävät terät suojaavat käännöksissä ja yhteislaukaukset raivaavat tilaa edessä."
+      }
+    ],
+    "media": "Overdrive 2.4",
+    "credits": "Kehitys",
+    "about": "Pelin taustalla",
+    "notes": "Lue toteutuksesta",
+    "top": "Takaisin alkuun",
+    "next": "Seuraava projekti",
+    "drag": "Pyöritä vetämällä",
+    "pause": "Pysäytä liike",
+    "resume": "Jatka liikettä"
+  },
+  "pending": {
+    "pass": "Karskin sola",
+    "checkpoint": "Tarkastuspiste 07",
+    "pitch": "Kaksi asiakirjaa. Yksi leima.\nKenet päästät läpi?",
+    "enter": "Kokeile tarkastusta",
+    "gallery": "Pelikuvat",
+    "preview": "Kokeile itse",
+    "desk": "Tarkastuspöydällä",
+    "day": "Päivä 01",
+    "story": "Vuoron jälkeen",
+    "log": "Yöpäiväkirja",
+    "board": "Päivän tiedote",
+    "rule": "Nimien on täsmättävä.",
+    "quote": "”Fenn on oikea nimeni. Dax piti minut turvassa.”",
+    "passport": "Passi",
+    "permit": "Maahantulolupa",
+    "name": "Nimi",
+    "country": "Maa",
+    "purpose": "Matkan syy",
+    "family": "Perhe",
+    "expires": "Voimassa asti",
+    "accept": "Hyväksy",
+    "reject": "Hylkää",
+    "accepted": "Hyväksytty",
+    "rejected": "Hylätty",
+    "retry": "Yritä uudelleen",
+    "outcomes": [
+      "Päästit Isaacin läpi lainanimellä. Lupa rikkoo sääntöä.",
+      "Käännytit Isaacin. Papereissa on eri nimet, kuten hän kertoi."
+    ],
+    "prologue": "Talvi 1977",
+    "train": "Viimeinen juna",
+    "trainText": "Viimeisessä Low Karskista lähteneessä junassa oli 43 matkustajaa. Aamulla kaupunki oli jo tekojärven alla. Vuosia myöhemmin luukullesi saapuu matkustaja, jolla on kaksi nimeä.",
+    "archive": "Vuoroarkisto",
+    "about": "Kehitys",
+    "notes": "Lue toteutuksesta",
+    "scenes": [
+      {
+        "label": "Yö 01",
+        "title": "Jäljennös",
+        "text": "Alba Vale ottaa yhteyttä. Jossain päin laaksoa on vielä olemassa matkustajaluettelo."
+      },
+      {
+        "label": "Yö 02",
+        "title": "Sivuraide yhdeksän",
+        "text": "Perheet kokoontuvat aseman kellon alle. Oren Lin odottaa veturissa, jonka piti tehdä viimeinen matkansa vuosia sitten."
+      },
+      {
+        "label": "Yö 03",
+        "title": "Lainatut nimet",
+        "text": "Aamu sarastaa tarkastuspisteellä. Viimein nimien takaa erottuvat ihmiset."
+      }
+    ]
   }
 }

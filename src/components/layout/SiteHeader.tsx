@@ -3,6 +3,7 @@
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { gameSlugs } from "@/content/game-slugs";
 import { LocaleSwitcher } from "@/components/preferences/LocaleSwitcher";
 import { ThemeToggle } from "@/components/preferences/ThemeToggle";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -13,8 +14,13 @@ const sections = ["hero", "portfolio", "market", "about", "notes"] as const;
 const anchors = ["hero", "portfolio", "services", "about", "resume", "notes", "contact"];
 
 export function SiteHeader({ items }: { items: SearchItem[] }) {
-  const t = useTranslations("nav");
   const pathname = usePathname();
+  if (gameSlugs.some(slug => pathname === `/portfolio/${slug}`)) return null;
+  return <PortfolioHeader items={items} pathname={pathname} />;
+}
+
+function PortfolioHeader({ items, pathname }: { items: SearchItem[]; pathname: string }) {
+  const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const [section, setSection] = useState("hero");
